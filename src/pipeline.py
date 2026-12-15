@@ -20,6 +20,7 @@ BASE_OUT = ROOT / 'generated'
 BASE_REPORT = ROOT / 'reports'
 
 # Correção 1: Tupla real (com vírgulas) em vez de string iterada letra a letra
+#  #p.add_argument('--model', default=os.getenv('COPILOT_MODEL', ''), help='Copilot model (empty = Copilot default)')
 COPILOT_TOKEN_VARS = ('COPILOT_GITHUB_TOKEN', 'GH_TOKEN', 'GITHUB_TOKEN')
 
 UI_TAGS = {'ui'}
@@ -791,7 +792,7 @@ if __name__ == '__main__':
     p.add_argument('mode', choices=['generate', 'retest'])
     p.add_argument('--project', default='AIT')
     p.add_argument('--label', default='test')
-    p.add_argument('--model', default=os.getenv('COPILOT_MODEL', ''), help='Copilot model (empty = Copilot default)')
+    p.add_argument('--model',default=os.getenv('COPILOT_MODEL', ''))  
     p.add_argument('--max-stories', type=int, default=20)
     p.add_argument('--max-repairs', type=int, default=2)
     p.add_argument('--version', default=os.getenv('VERSION', 'v1.0.0'))
