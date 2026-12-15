@@ -2,12 +2,12 @@
   "version": "v.0.0.1",
   "totals": {
     "total": 18,
-    "passed": 16,
-    "failed": 2,
+    "passed": 17,
+    "failed": 1,
     "skipped": 0
   },
-  "pass_rate": 88.89,
-  "seconds": 132.78,
+  "pass_rate": 94.44,
+  "seconds": 208.18,
   "layers": {
     "ui": 12,
     "api": 6,
@@ -20,7 +20,7 @@
       "name": "TC_001 \u2013 Text can be typed into an input field",
       "status": "PASS",
       "layer": "UI",
-      "seconds": 1.788,
+      "seconds": 1.53,
       "message": ""
     },
     {
@@ -29,17 +29,17 @@
       "name": "TC_002 \u2013 Submitting the typed value updates the result",
       "status": "PASS",
       "layer": "UI",
-      "seconds": 1.237,
+      "seconds": 1.177,
       "message": ""
     },
     {
       "story": "AIT-2",
       "suite": "AIT-2",
       "name": "TC_003 \u2013 Placeholder is replaced when text is entered",
-      "status": "FAIL",
+      "status": "PASS",
       "layer": "UI",
-      "seconds": 2.503,
-      "message": "No keyword with name 'Should Be False' found."
+      "seconds": 1.164,
+      "message": ""
     },
     {
       "story": "AIT-2",
@@ -47,7 +47,7 @@
       "name": "TC_004 \u2013 Text is appended to existing content",
       "status": "PASS",
       "layer": "UI",
-      "seconds": 1.548,
+      "seconds": 1.144,
       "message": ""
     },
     {
@@ -56,7 +56,7 @@
       "name": "TC_005 \u2013 Tab moves focus away from the field",
       "status": "PASS",
       "layer": "UI",
-      "seconds": 1.368,
+      "seconds": 1.18,
       "message": ""
     },
     {
@@ -65,17 +65,17 @@
       "name": "TC_006 \u2013 Current field value can be read",
       "status": "PASS",
       "layer": "UI",
-      "seconds": 1.95,
+      "seconds": 1.037,
       "message": ""
     },
     {
       "story": "AIT-2",
       "suite": "AIT-2",
-      "name": "TC_007 \u2013 Input value can be cleared",
+      "name": "TC_007 \u2013 Text field can be cleared",
       "status": "FAIL",
       "layer": "UI",
-      "seconds": 1.323,
-      "message": "'Field contains: Inception' contains 'Inception'"
+      "seconds": 2.291,
+      "message": "Text 'Field contains: Inception' (str) should not contain 'Inception' (str)"
     },
     {
       "story": "AIT-2",
@@ -83,7 +83,7 @@
       "name": "TC_008 \u2013 Disabled input rejects keyboard input",
       "status": "PASS",
       "layer": "UI",
-      "seconds": 1.334,
+      "seconds": 1.029,
       "message": ""
     },
     {
@@ -92,7 +92,7 @@
       "name": "TC_009 \u2013 Readonly input cannot be edited",
       "status": "PASS",
       "layer": "UI",
-      "seconds": 1.585,
+      "seconds": 1.075,
       "message": ""
     },
     {
@@ -101,7 +101,7 @@
       "name": "TC_010 \u2013 Readonly value is still readable",
       "status": "PASS",
       "layer": "UI",
-      "seconds": 1.264,
+      "seconds": 1.417,
       "message": ""
     },
     {
@@ -110,7 +110,7 @@
       "name": "TC_011 \u2013 Field handles a long string without truncation",
       "status": "PASS",
       "layer": "UI",
-      "seconds": 1.1,
+      "seconds": 1.053,
       "message": ""
     },
     {
@@ -119,7 +119,7 @@
       "name": "TC_012 \u2013 Field state resets after a page refresh",
       "status": "PASS",
       "layer": "UI",
-      "seconds": 2.313,
+      "seconds": 1.85,
       "message": ""
     },
     {
@@ -137,7 +137,7 @@
       "name": "TC-02 The response has the expected structure",
       "status": "PASS",
       "layer": "API",
-      "seconds": 0.501,
+      "seconds": 0.412,
       "message": ""
     },
     {
@@ -146,7 +146,7 @@
       "name": "TC-03 The list contains the expected e-mail",
       "status": "PASS",
       "layer": "API",
-      "seconds": 0.313,
+      "seconds": 0.22,
       "message": ""
     },
     {
@@ -155,7 +155,7 @@
       "name": "TC-04 The list contains the expected number of comments",
       "status": "PASS",
       "layer": "API",
-      "seconds": 0.001,
+      "seconds": 0.005,
       "message": ""
     },
     {
@@ -164,7 +164,7 @@
       "name": "TC-05 A non-existent e-mail is not in the list",
       "status": "PASS",
       "layer": "API",
-      "seconds": 0.312,
+      "seconds": 0.219,
       "message": ""
     },
     {
@@ -173,7 +173,7 @@
       "name": "TC-06 The e-mail comparison is case-sensitive",
       "status": "PASS",
       "layer": "API",
-      "seconds": 0.352,
+      "seconds": 0.24,
       "message": ""
     }
   ],
@@ -182,12 +182,12 @@
       "key": "AIT-2",
       "metrics": {
         "total": 12,
-        "passed": 10,
-        "failed": 2,
+        "passed": 11,
+        "failed": 1,
         "skipped": 0
       },
-      "seconds": 130.38,
-      "attempts": 6,
+      "seconds": 206.11,
+      "attempts": 11,
       "state": "FAILED"
     },
     {
@@ -198,7 +198,7 @@
         "failed": 0,
         "skipped": 0
       },
-      "seconds": 2.4,
+      "seconds": 2.07,
       "attempts": 1,
       "state": "PASS"
     }
