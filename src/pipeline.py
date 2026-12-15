@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE_OUT = ROOT / 'generated'
 BASE_REPORT = ROOT / 'reports'
 
-COPILOT_TOKEN_VARS = ('COPILOT_GITHUB_TOKEN', 'GH_TOKEN', 'GITHUB_TOKEN')
+COPILOT_TOKEN_VARS = ('COPILOT_GITHUB_TOKEN')
 
 UI_TAGS = {'ui'}
 API_TAGS = {'api'}
