@@ -796,6 +796,6 @@ if __name__ == '__main__':
     p.add_argument('--max-repairs', type=int, default=2)
     p.add_argument('--version', default=os.getenv('VERSION', 'v1.0.0'))
     a = p.parse_args()
-    if not 1 <= a.max_stories <= 100 or not 0 <= a.max_repairs <= 5:
-        p.error('max-stories 1..100, max-repairs 0..5')
+    if not 1 <= a.max_stories <= 100 or not 0 <= a.max_repairs <= 15:
+        p.error('max-stories 1..100, max-repairs 0..15')
     main(a)
