@@ -1,0 +1,62 @@
+name: Run-Tests-by-version
+on:
+  workflow_dispatch:
+    inputs:
+      version: {description: Release or execution version folder name, required: true, default: 'v.0.0.1', type: string}
+
+permissions:
+  contents: write
+
+jobs:
+  generate-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+
+    env:
+      TEST_BASE_URL: ${{ vars.TEST_BASE_URL }}
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+    steps:
+      - name: Checkout 🛎
+        uses: actions/checkout@v7
+
+      - name: 2. Set Up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: 3. Set Up Node.js (Required by Browser Library)
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+
+      - name: 4. Install Dependencies and Initialize Browser Library
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          rfbrowser init --with-deps chromium
+
+      - name: 🔎 🧪 Version ${{ inputs.version }} test execution
+        id: tests
+        continue-on-error: true
+        
+        env:
+          VERSION: ${{ inputs.version }}
+          
+        run: python src/generate_report.py  --version "$VERSION"
+
+      - name: 📦 Attach .robot suites as artifacts
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: robot-suites-${{ inputs.version }}
+          path: reports/${{ inputs.version }}
+          if-no-files-found: warn
+
+      - name: 📊 Attach HTML reports and metrics
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: quality-reports-${{ inputs.version }}-${{ github.run_id }}
+          path: reports/${{ inputs.version }}
+          if-no-files-found: warn
