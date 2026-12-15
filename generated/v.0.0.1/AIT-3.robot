@@ -1,73 +1,76 @@
 *** Settings ***
-Library           RequestsLibrary
-Library           Collections
-Library           BuiltIn
-Suite Setup       Initialize API
+Library         RequestsLibrary
+Library         Collections
+Suite Setup     Initialize JSONPlaceholder Session
 
 *** Variables ***
-${API_URL}        https://jsonplaceholder.typicode.com
-${EXPECTED_EMAIL}    Nikita@garfield.biz
-${MISSING_EMAIL}    naoexiste@teste.com
-${WRONG_CASE_EMAIL}    nikita@garfield.biz
+${API_URL}              https://jsonplaceholder.typicode.com
+${EXPECTED_EMAIL}       Nikita@garfield.biz
+${NONEXISTENT_EMAIL}    naoexiste@teste.com
+${WRONG_CASE_EMAIL}     nikita@garfield.biz
 
 *** Test Cases ***
 TC-01 The API responds successfully
-    [Tags]    jira:AIT-3    AIT-3    api    smoke
+    [Tags]    AIT-3    jira:AIT-3    api    smoke
     Should Be Equal As Integers    ${COMMENTS_RESPONSE.status_code}    200
     ${content_type}=    Get From Dictionary    ${COMMENTS_RESPONSE.headers}    Content-Type
     Should Contain    ${content_type}    application/json
 
 TC-02 The response has the expected structure
-    [Tags]    jira:AIT-3    AIT-3    api    smoke
-    ${comments}=    Get Comments
-    Should Not Be Empty    ${comments}
-    ${required_fields}=    Create List    postId    id    name    email    body
-    FOR    ${item}    IN    @{comments}
-        FOR    ${field}    IN    @{required_fields}
-            Dictionary Should Contain Key    ${item}    ${field}
-        END
+    [Tags]    AIT-3    jira:AIT-3    api    smoke
+    Should Not Be Empty    ${COMMENTS}
+    FOR    ${item}    IN    @{COMMENTS}
+        Dictionary Should Contain Key    ${item}    postId
+        Dictionary Should Contain Key    ${item}    id
+        Dictionary Should Contain Key    ${item}    name
+        Dictionary Should Contain Key    ${item}    email
+        Dictionary Should Contain Key    ${item}    body
     END
 
 TC-03 The list contains the expected e-mail
-    [Tags]    jira:AIT-3    AIT-3    api    smoke
-    ${emails}=    Get Comment Emails
-    Should Contain    ${emails}    ${EXPECTED_EMAIL}
+    [Tags]    AIT-3    jira:AIT-3    api    smoke
+    At Least One Item Should Have Email    ${EXPECTED_EMAIL}
 
 TC-04 The list contains the expected number of comments
-    [Tags]    jira:AIT-3    AIT-3    api    regression
-    ${comments}=    Get Comments
-    Length Should Be    ${comments}    500
+    [Tags]    AIT-3    jira:AIT-3    api    regression
+    ${count}=    Get Length    ${COMMENTS}
+    Should Be Equal As Integers    ${count}    500
 
 TC-05 A non-existent e-mail is not in the list
-    [Tags]    jira:AIT-3    AIT-3    api    negative
-    ${emails}=    Get Comment Emails
-    Should Not Contain    ${emails}    ${MISSING_EMAIL}
+    [Tags]    AIT-3    jira:AIT-3    api    negative
+    No Item Should Have Email    ${NONEXISTENT_EMAIL}
 
 TC-06 The e-mail comparison is case-sensitive
-    [Tags]    jira:AIT-3    AIT-3    api    negative
-    ${emails}=    Get Comment Emails
-    Should Not Contain    ${emails}    ${WRONG_CASE_EMAIL}
+    [Tags]    AIT-3    jira:AIT-3    api    negative
+    No Item Should Have Email    ${WRONG_CASE_EMAIL}
 
 *** Keywords ***
-Initialize API
-    Create Session    jsonplaceholder    ${API_URL}
-    &{headers}=    Create Dictionary    Accept=application/json
+Initialize JSONPlaceholder Session
+    Create Session    jsonplaceholder    ${API_URL}    timeout=30
+    ${headers}=    Create Dictionary    Accept=application/json    User-Agent=robotframework-requests
     ${response}=    GET On Session    jsonplaceholder    /comments    expected_status=any    headers=${headers}    timeout=30
-    IF    ${response.status_code} == 403
-        Set To Dictionary    ${headers}    User-Agent=robotframework-requests
-        ${response}=    GET On Session    jsonplaceholder    /comments    expected_status=any    headers=${headers}    timeout=30
-    END
+    ${comments}=    Set Variable    ${response.json()}
     Set Suite Variable    \${COMMENTS_RESPONSE}    ${response}
+    Set Suite Variable    \${COMMENTS}    ${comments}
 
-Get Comments
-    ${comments}=    Call Method    ${COMMENTS_RESPONSE}    json
-    RETURN    ${comments}
-
-Get Comment Emails
-    ${comments}=    Get Comments
-    ${emails}=    Create List
-    FOR    ${item}    IN    @{comments}
+At Least One Item Should Have Email
+    [Arguments]    ${expected_email}
+    ${matches}=    Create List
+    FOR    ${item}    IN    @{COMMENTS}
         ${email}=    Get From Dictionary    ${item}    email
-        Append To List    ${emails}    ${email}
+        IF    $email == $expected_email
+            Append To List    ${matches}    ${item}
+        END
     END
-    RETURN    ${emails}
+    Should Not Be Empty    ${matches}
+
+No Item Should Have Email
+    [Arguments]    ${unexpected_email}
+    ${matches}=    Create List
+    FOR    ${item}    IN    @{COMMENTS}
+        ${email}=    Get From Dictionary    ${item}    email
+        IF    $email == $unexpected_email
+            Append To List    ${matches}    ${item}
+        END
+    END
+    Should Be Empty    ${matches}
