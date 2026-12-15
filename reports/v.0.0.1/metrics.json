@@ -21,7 +21,7 @@
       "status": "FAILED",
       "layer": "OTHER",
       "seconds": 0.0,
-      "message": "Copilot generation failed: Error: Authentication failed (Request ID: A401:2C74EC:8E444AE:9464E5A:6B214BA0)\n\nYour GitHub token may be invalid, expired, or lacking the required permissions.\n\nTo resolve this, try the following:\n  \u2022 Start 'copilot' and run the '/login' command to re-authenticate\n  \u2022 If using a Fine-Grained PAT, ensure it has the 'Copilot Requests' permission enabled\n  \u2022 If using COPILOT_GITHUB_TOKEN, GH_TOKEN or GITHUB_TOKEN environment variable, verify the token is valid and not expired\n  \u2022 Run 'gh auth status' to check your current authentication status"
+      "message": "Copilot generation failed: Error: Authentication token found but could not be validated.\n\n  Failed to fetch PAT user login: network fetch failed: invalid HTTP header value for Authorization: failed to parse header value\n  Failed to fetch GitHub CLI user login (403): GitHub returned: Resource not accessible by integration\n\nYour token may still be valid. Check your network connection and try again.\n\nTo authenticate, you can use any of the following methods:\n  \u2022 Start 'copilot' and run the '/login' command\n  \u2022 Set the COPILOT_GITHUB_TOKEN, GH_TOKEN, or GITHUB_TOKEN environment variable\n  \u2022 Run 'gh auth login' to authenticate with the GitHub CLI"
     },
     {
       "story": "AIT-3",
@@ -30,7 +30,7 @@
       "status": "FAILED",
       "layer": "OTHER",
       "seconds": 0.0,
-      "message": "Copilot generation failed: Error: Authentication failed (Request ID: A404:3A5358:88B61AF:8EE3C85:6B214C1C)\n\nYour GitHub token may be invalid, expired, or lacking the required permissions.\n\nTo resolve this, try the following:\n  \u2022 Start 'copilot' and run the '/login' command to re-authenticate\n  \u2022 If using a Fine-Grained PAT, ensure it has the 'Copilot Requests' permission enabled\n  \u2022 If using COPILOT_GITHUB_TOKEN, GH_TOKEN or GITHUB_TOKEN environment variable, verify the token is valid and not expired\n  \u2022 Run 'gh auth status' to check your current authentication status"
+      "message": "Copilot generation failed: Error: Authentication token found but could not be validated.\n\n  Failed to fetch PAT user login: network fetch failed: invalid HTTP header value for Authorization: failed to parse header value\n  Failed to fetch GitHub CLI user login (403): GitHub returned: Resource not accessible by integration\n\nYour token may still be valid. Check your network connection and try again.\n\nTo authenticate, you can use any of the following methods:\n  \u2022 Start 'copilot' and run the '/login' command\n  \u2022 Set the COPILOT_GITHUB_TOKEN, GH_TOKEN, or GITHUB_TOKEN environment variable\n  \u2022 Run 'gh auth login' to authenticate with the GitHub CLI"
     }
   ],
   "stories": [

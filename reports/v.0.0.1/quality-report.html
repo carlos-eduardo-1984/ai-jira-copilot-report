@@ -47,7 +47,7 @@ td.bar-cell{width:22%}
 <body>
 <div class="container">
     <h1>📊 Jira AI Generation &amp; Tests — <span class="story-pill">v.0.0.1</span></h1>
-    <p class="sub">Versão: v.0.0.1 | Gerado em 15/12/2026 14:18</p>
+    <p class="sub">Versão: v.0.0.1 | Gerado em 15/12/2026 14:41</p>
 
     <div class="kpi-grid">
         <div class="card"><h3>Total de Testes</h3><p>0</p></div>
@@ -80,23 +80,27 @@ td.bar-cell{width:22%}
             </tr>
         </thead>
         <tbody>
-            <tr><td><span class='story-pill'>AIT-2</span></td><td>(Suíte não executada)</td><td><span class="badge badge-fail">FAILED</span></td><td>OTHER</td><td class='num'>0.0s</td><td class='msg'>Copilot generation failed: Error: Authentication failed (Request ID: A401:2C74EC:8E444AE:9464E5A:6B214BA0)
+            <tr><td><span class='story-pill'>AIT-2</span></td><td>(Suíte não executada)</td><td><span class="badge badge-fail">FAILED</span></td><td>OTHER</td><td class='num'>0.0s</td><td class='msg'>Copilot generation failed: Error: Authentication token found but could not be validated.
 
-Your GitHub token may be invalid, expired, or lacking the required permissions.
+  Failed to fetch PAT user login: network fetch failed: invalid HTTP header value for Authorization: failed to parse header value
+  Failed to fetch GitHub CLI user login (403): GitHub returned: Resource not accessible by integration
 
-To resolve this, try the following:
-  • Start &#x27;copilot&#x27; and run the &#x27;/login&#x27; command to re-authenticate
-  • If using a Fine-Grained PAT, ensure it has the &#x27;Copilot Requests&#x27; permission enabled
-  • If using COPILOT_GITHUB_TOKEN, GH_TOKEN or GITHUB_TOKEN environment variable, verify the token is valid and not expired
-  • Run &#x27;gh auth status&#x27; to check your current authentication status</td></tr><tr><td><span class='story-pill'>AIT-3</span></td><td>(Suíte não executada)</td><td><span class="badge badge-fail">FAILED</span></td><td>OTHER</td><td class='num'>0.0s</td><td class='msg'>Copilot generation failed: Error: Authentication failed (Request ID: A404:3A5358:88B61AF:8EE3C85:6B214C1C)
+Your token may still be valid. Check your network connection and try again.
 
-Your GitHub token may be invalid, expired, or lacking the required permissions.
+To authenticate, you can use any of the following methods:
+  • Start &#x27;copilot&#x27; and run the &#x27;/login&#x27; command
+  • Set the COPILOT_GITHUB_TOKEN, GH_TOKEN, or GITHUB_TOKEN environment variable
+  • Run &#x27;gh auth login&#x27; to authenticate with the GitHub CLI</td></tr><tr><td><span class='story-pill'>AIT-3</span></td><td>(Suíte não executada)</td><td><span class="badge badge-fail">FAILED</span></td><td>OTHER</td><td class='num'>0.0s</td><td class='msg'>Copilot generation failed: Error: Authentication token found but could not be validated.
 
-To resolve this, try the following:
-  • Start &#x27;copilot&#x27; and run the &#x27;/login&#x27; command to re-authenticate
-  • If using a Fine-Grained PAT, ensure it has the &#x27;Copilot Requests&#x27; permission enabled
-  • If using COPILOT_GITHUB_TOKEN, GH_TOKEN or GITHUB_TOKEN environment variable, verify the token is valid and not expired
-  • Run &#x27;gh auth status&#x27; to check your current authentication status</td></tr>
+  Failed to fetch PAT user login: network fetch failed: invalid HTTP header value for Authorization: failed to parse header value
+  Failed to fetch GitHub CLI user login (403): GitHub returned: Resource not accessible by integration
+
+Your token may still be valid. Check your network connection and try again.
+
+To authenticate, you can use any of the following methods:
+  • Start &#x27;copilot&#x27; and run the &#x27;/login&#x27; command
+  • Set the COPILOT_GITHUB_TOKEN, GH_TOKEN, or GITHUB_TOKEN environment variable
+  • Run &#x27;gh auth login&#x27; to authenticate with the GitHub CLI</td></tr>
         </tbody>
     </table>
 
@@ -120,23 +124,27 @@ To resolve this, try the following:
         </tbody>
     </table>
 
-    <h2>Testes com falha</h2><table><thead><tr><th>História</th><th>Suíte</th><th>Teste</th><th>Mensagem</th></tr></thead><tbody><tr><td><span class='story-pill'>AIT-2</span></td><td>AIT-2</td><td>(Suite não executada)</td><td class='msg'>Copilot generation failed: Error: Authentication failed (Request ID: A401:2C74EC:8E444AE:9464E5A:6B214BA0)
+    <h2>Testes com falha</h2><table><thead><tr><th>História</th><th>Suíte</th><th>Teste</th><th>Mensagem</th></tr></thead><tbody><tr><td><span class='story-pill'>AIT-2</span></td><td>AIT-2</td><td>(Suite não executada)</td><td class='msg'>Copilot generation failed: Error: Authentication token found but could not be validated.
 
-Your GitHub token may be invalid, expired, or lacking the required permissions.
+  Failed to fetch PAT user login: network fetch failed: invalid HTTP header value for Authorization: failed to parse header value
+  Failed to fetch GitHub CLI user login (403): GitHub returned: Resource not accessible by integration
 
-To resolve this, try the following:
-  • Start &#x27;copilot&#x27; and run the &#x27;/login&#x27; command to re-authenticate
-  • If using a Fine-Grained PAT, ensure it has the &#x27;Copilot Requests&#x27; permission enabled
-  • If using COPILOT_GITHUB_TOKEN, GH_TOKEN or GITHUB_TOKEN environment variable, verify the token is valid and not expired
-  • Run &#x27;gh auth status&#x27; to check your current authentication status</td></tr><tr><td><span class='story-pill'>AIT-3</span></td><td>AIT-3</td><td>(Suite não executada)</td><td class='msg'>Copilot generation failed: Error: Authentication failed (Request ID: A404:3A5358:88B61AF:8EE3C85:6B214C1C)
+Your token may still be valid. Check your network connection and try again.
 
-Your GitHub token may be invalid, expired, or lacking the required permissions.
+To authenticate, you can use any of the following methods:
+  • Start &#x27;copilot&#x27; and run the &#x27;/login&#x27; command
+  • Set the COPILOT_GITHUB_TOKEN, GH_TOKEN, or GITHUB_TOKEN environment variable
+  • Run &#x27;gh auth login&#x27; to authenticate with the GitHub CLI</td></tr><tr><td><span class='story-pill'>AIT-3</span></td><td>AIT-3</td><td>(Suite não executada)</td><td class='msg'>Copilot generation failed: Error: Authentication token found but could not be validated.
 
-To resolve this, try the following:
-  • Start &#x27;copilot&#x27; and run the &#x27;/login&#x27; command to re-authenticate
-  • If using a Fine-Grained PAT, ensure it has the &#x27;Copilot Requests&#x27; permission enabled
-  • If using COPILOT_GITHUB_TOKEN, GH_TOKEN or GITHUB_TOKEN environment variable, verify the token is valid and not expired
-  • Run &#x27;gh auth status&#x27; to check your current authentication status</td></tr></tbody></table>
+  Failed to fetch PAT user login: network fetch failed: invalid HTTP header value for Authorization: failed to parse header value
+  Failed to fetch GitHub CLI user login (403): GitHub returned: Resource not accessible by integration
+
+Your token may still be valid. Check your network connection and try again.
+
+To authenticate, you can use any of the following methods:
+  • Start &#x27;copilot&#x27; and run the &#x27;/login&#x27; command
+  • Set the COPILOT_GITHUB_TOKEN, GH_TOKEN, or GITHUB_TOKEN environment variable
+  • Run &#x27;gh auth login&#x27; to authenticate with the GitHub CLI</td></tr></tbody></table>
     <p class="note">As métricas descrevem testes executados, não cobertura total de requisitos.</p>
 </div>
 </body>
