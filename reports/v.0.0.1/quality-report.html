@@ -47,23 +47,23 @@ td.bar-cell{width:22%}
 <body>
 <div class="container">
     <h1>📊 Jira AI Generation &amp; Tests — <span class="story-pill">v.0.0.1</span></h1>
-    <p class="sub">Versão: v.0.0.1 | Gerado em 15/12/2026 14:50</p>
+    <p class="sub">Versão: v.0.0.1 | Gerado em 15/12/2026 15:01</p>
 
     <div class="kpi-grid">
-        <div class="card"><h3>Total de Testes</h3><p>0</p></div>
-        <div class="card"><h3>Taxa de Aprovação</h3><p class="ko">0.0%</p></div>
-        <div class="card"><h3>Falhas</h3><p class="ko">0</p></div>
-        <div class="card"><h3>Tempo de Execução</h3><p>0.0s</p></div>
+        <div class="card"><h3>Total de Testes</h3><p>18</p></div>
+        <div class="card"><h3>Taxa de Aprovação</h3><p class="ko">94.44%</p></div>
+        <div class="card"><h3>Falhas</h3><p class="ko">1</p></div>
+        <div class="card"><h3>Tempo de Execução</h3><p>91.37s</p></div>
     </div>
 
     <div class="charts-grid">
         <div class="chart-box">
             <h3>Status da Execução</h3>
-            <div class="donut"><svg viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="sucesso"><circle cx="110" cy="110" r="78" fill="none" stroke="var(--track)" stroke-width="30"/><text x="110" y="114" text-anchor="middle" class="d-val">0.0%</text><text x="110" y="136" text-anchor="middle" class="d-lbl">sucesso</text></svg><ul class="legend"><li><span class="dot" style="background:#22c55e"></span>Passou<b>0</b></li><li><span class="dot" style="background:#ef4444"></span>Falhou<b>0</b></li><li><span class="dot" style="background:#f59e0b"></span>Ignorado<b>0</b></li></ul></div>
+            <div class="donut"><svg viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="sucesso"><circle cx="110" cy="110" r="78" fill="none" stroke="var(--track)" stroke-width="30"/><circle cx="110" cy="110" r="78" fill="none" stroke="#22c55e" stroke-width="30" stroke-dasharray="462.861 27.227" stroke-dashoffset="-0.000" transform="rotate(-90 110 110)"><title>Passou: 17 (94.4%)</title></circle><circle cx="110" cy="110" r="78" fill="none" stroke="#ef4444" stroke-width="30" stroke-dasharray="27.227 462.861" stroke-dashoffset="-462.861" transform="rotate(-90 110 110)"><title>Falhou: 1 (5.6%)</title></circle><text x="110" y="114" text-anchor="middle" class="d-val">94.44%</text><text x="110" y="136" text-anchor="middle" class="d-lbl">sucesso</text></svg><ul class="legend"><li><span class="dot" style="background:#22c55e"></span>Passou<b>17</b></li><li><span class="dot" style="background:#ef4444"></span>Falhou<b>1</b></li><li><span class="dot" style="background:#f59e0b"></span>Ignorado<b>0</b></li></ul></div>
         </div>
         <div class="chart-box">
             <h3>Cobertura por Camada (UI vs API)</h3>
-            <div class="donut"><svg viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="testes"><circle cx="110" cy="110" r="78" fill="none" stroke="var(--track)" stroke-width="30"/><text x="110" y="114" text-anchor="middle" class="d-val">0</text><text x="110" y="136" text-anchor="middle" class="d-lbl">testes</text></svg><ul class="legend"><li><span class="dot" style="background:#3b82f6"></span>UI (Browser)<b>0</b></li><li><span class="dot" style="background:#8b5cf6"></span>API (Requests)<b>0</b></li><li><span class="dot" style="background:#94a3b8"></span>Outros<b>0</b></li></ul></div>
+            <div class="donut"><svg viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="testes"><circle cx="110" cy="110" r="78" fill="none" stroke="var(--track)" stroke-width="30"/><circle cx="110" cy="110" r="78" fill="none" stroke="#3b82f6" stroke-width="30" stroke-dasharray="326.726 163.363" stroke-dashoffset="-0.000" transform="rotate(-90 110 110)"><title>UI (Browser): 12 (66.7%)</title></circle><circle cx="110" cy="110" r="78" fill="none" stroke="#8b5cf6" stroke-width="30" stroke-dasharray="163.363 326.726" stroke-dashoffset="-326.726" transform="rotate(-90 110 110)"><title>API (Requests): 6 (33.3%)</title></circle><text x="110" y="114" text-anchor="middle" class="d-val">18</text><text x="110" y="136" text-anchor="middle" class="d-lbl">testes</text></svg><ul class="legend"><li><span class="dot" style="background:#3b82f6"></span>UI (Browser)<b>12</b></li><li><span class="dot" style="background:#8b5cf6"></span>API (Requests)<b>6</b></li><li><span class="dot" style="background:#94a3b8"></span>Outros<b>0</b></li></ul></div>
         </div>
     </div>
 
@@ -80,27 +80,7 @@ td.bar-cell{width:22%}
             </tr>
         </thead>
         <tbody>
-            <tr><td><span class='story-pill'>AIT-2</span></td><td>(Suíte não executada)</td><td><span class="badge badge-fail">FAILED</span></td><td>OTHER</td><td class='num'>0.0s</td><td class='msg'>Copilot generation failed: Error: Authentication token found but could not be validated.
-
-  Failed to fetch PAT user login: network fetch failed: invalid HTTP header value for Authorization: failed to parse header value
-  Failed to fetch GitHub CLI user login (403): GitHub returned: Resource not accessible by integration
-
-Your token may still be valid. Check your network connection and try again.
-
-To authenticate, you can use any of the following methods:
-  • Start &#x27;copilot&#x27; and run the &#x27;/login&#x27; command
-  • Set the COPILOT_GITHUB_TOKEN, GH_TOKEN, or GITHUB_TOKEN environment variable
-  • Run &#x27;gh auth login&#x27; to authenticate with the GitHub CLI</td></tr><tr><td><span class='story-pill'>AIT-3</span></td><td>(Suíte não executada)</td><td><span class="badge badge-fail">FAILED</span></td><td>OTHER</td><td class='num'>0.0s</td><td class='msg'>Copilot generation failed: Error: Authentication token found but could not be validated.
-
-  Failed to fetch PAT user login: network fetch failed: invalid HTTP header value for Authorization: failed to parse header value
-  Failed to fetch GitHub CLI user login (403): GitHub returned: Resource not accessible by integration
-
-Your token may still be valid. Check your network connection and try again.
-
-To authenticate, you can use any of the following methods:
-  • Start &#x27;copilot&#x27; and run the &#x27;/login&#x27; command
-  • Set the COPILOT_GITHUB_TOKEN, GH_TOKEN, or GITHUB_TOKEN environment variable
-  • Run &#x27;gh auth login&#x27; to authenticate with the GitHub CLI</td></tr>
+            <tr><td><span class='story-pill'>AIT-2</span></td><td>TC_001 – Text can be typed into an input field</td><td><span class="badge badge-pass">PASS</span></td><td>UI</td><td class='num'>1.42s</td><td class='msg'></td></tr><tr><td><span class='story-pill'>AIT-2</span></td><td>TC_002 – Submitting the typed value updates the result</td><td><span class="badge badge-pass">PASS</span></td><td>UI</td><td class='num'>1.058s</td><td class='msg'></td></tr><tr><td><span class='story-pill'>AIT-2</span></td><td>TC_003 – Placeholder is replaced when text is entered</td><td><span class="badge badge-pass">PASS</span></td><td>UI</td><td class='num'>1.006s</td><td class='msg'></td></tr><tr><td><span class='story-pill'>AIT-2</span></td><td>TC_004 – Text is appended to existing content</td><td><span class="badge badge-pass">PASS</span></td><td>UI</td><td class='num'>1.047s</td><td class='msg'></td></tr><tr><td><span class='story-pill'>AIT-2</span></td><td>TC_005 – Tab moves focus away from the field</td><td><span class="badge badge-pass">PASS</span></td><td>UI</td><td class='num'>1.153s</td><td class='msg'></td></tr><tr><td><span class='story-pill'>AIT-2</span></td><td>TC_006 – Current field value can be read</td><td><span class="badge badge-pass">PASS</span></td><td>UI</td><td class='num'>1.06s</td><td class='msg'></td></tr><tr><td><span class='story-pill'>AIT-2</span></td><td>TC_007 – Clearing the field removes its value</td><td><span class="badge badge-fail">FAIL</span></td><td>UI</td><td class='num'>0.986s</td><td class='msg'>&#x27;Field contains: Inception&#x27; contains &#x27;Inception&#x27;</td></tr><tr><td><span class='story-pill'>AIT-2</span></td><td>TC_008 – Disabled input rejects keyboard input</td><td><span class="badge badge-pass">PASS</span></td><td>UI</td><td class='num'>1.023s</td><td class='msg'></td></tr><tr><td><span class='story-pill'>AIT-2</span></td><td>TC_009 – Readonly input cannot be edited</td><td><span class="badge badge-pass">PASS</span></td><td>UI</td><td class='num'>0.919s</td><td class='msg'></td></tr><tr><td><span class='story-pill'>AIT-2</span></td><td>TC_010 – Readonly value is still readable</td><td><span class="badge badge-pass">PASS</span></td><td>UI</td><td class='num'>1.024s</td><td class='msg'></td></tr><tr><td><span class='story-pill'>AIT-2</span></td><td>TC_011 – Field handles a long string without truncation</td><td><span class="badge badge-pass">PASS</span></td><td>UI</td><td class='num'>0.958s</td><td class='msg'></td></tr><tr><td><span class='story-pill'>AIT-2</span></td><td>TC_012 – Field state resets after a page refresh</td><td><span class="badge badge-pass">PASS</span></td><td>UI</td><td class='num'>1.57s</td><td class='msg'></td></tr><tr><td><span class='story-pill'>AIT-3</span></td><td>TC-01 The API responds successfully</td><td><span class="badge badge-pass">PASS</span></td><td>API</td><td class='num'>0.001s</td><td class='msg'></td></tr><tr><td><span class='story-pill'>AIT-3</span></td><td>TC-02 The response has the expected structure</td><td><span class="badge badge-pass">PASS</span></td><td>API</td><td class='num'>0.414s</td><td class='msg'></td></tr><tr><td><span class='story-pill'>AIT-3</span></td><td>TC-03 The list contains the expected e-mail</td><td><span class="badge badge-pass">PASS</span></td><td>API</td><td class='num'>0.166s</td><td class='msg'></td></tr><tr><td><span class='story-pill'>AIT-3</span></td><td>TC-04 The list contains the expected number of comments</td><td><span class="badge badge-pass">PASS</span></td><td>API</td><td class='num'>0.003s</td><td class='msg'></td></tr><tr><td><span class='story-pill'>AIT-3</span></td><td>TC-05 A non-existent e-mail is not in the list</td><td><span class="badge badge-pass">PASS</span></td><td>API</td><td class='num'>0.231s</td><td class='msg'></td></tr><tr><td><span class='story-pill'>AIT-3</span></td><td>TC-06 The e-mail comparison is case-sensitive</td><td><span class="badge badge-pass">PASS</span></td><td>API</td><td class='num'>0.171s</td><td class='msg'></td></tr>
         </tbody>
     </table>
 
@@ -120,31 +100,11 @@ To authenticate, you can use any of the following methods:
             </tr>
         </thead>
         <tbody>
-            <tr><td>AIT-2</td><td class='num'>0</td><td class='num'>0</td><td class='num'>0</td><td class='num'>0</td><td class='bar-cell'><svg viewBox="0 0 100 10" class="bar" preserveAspectRatio="none"><rect width="100" height="10" fill="var(--track)"/></svg></td><td class='num'>0.0%</td><td class='num'>6</td><td class='num'>0.00s</td></tr><tr><td>AIT-3</td><td class='num'>0</td><td class='num'>0</td><td class='num'>0</td><td class='num'>0</td><td class='bar-cell'><svg viewBox="0 0 100 10" class="bar" preserveAspectRatio="none"><rect width="100" height="10" fill="var(--track)"/></svg></td><td class='num'>0.0%</td><td class='num'>6</td><td class='num'>0.00s</td></tr>
+            <tr><td>AIT-2</td><td class='num'>12</td><td class='num'>11</td><td class='num'>1</td><td class='num'>0</td><td class='bar-cell'><svg viewBox="0 0 100 10" class="bar" preserveAspectRatio="none"><rect x="0.00" width="91.67" height="10" fill="#22c55e"><title>Passou: 11</title></rect><rect x="91.67" width="8.33" height="10" fill="#ef4444"><title>Falhou: 1</title></rect></svg></td><td class='num'>91.7%</td><td class='num'>6</td><td class='num'>89.58s</td></tr><tr><td>AIT-3</td><td class='num'>6</td><td class='num'>6</td><td class='num'>0</td><td class='num'>0</td><td class='bar-cell'><svg viewBox="0 0 100 10" class="bar" preserveAspectRatio="none"><rect x="0.00" width="100.00" height="10" fill="#22c55e"><title>Passou: 6</title></rect></svg></td><td class='num'>100.0%</td><td class='num'>1</td><td class='num'>1.79s</td></tr>
         </tbody>
     </table>
 
-    <h2>Testes com falha</h2><table><thead><tr><th>História</th><th>Suíte</th><th>Teste</th><th>Mensagem</th></tr></thead><tbody><tr><td><span class='story-pill'>AIT-2</span></td><td>AIT-2</td><td>(Suite não executada)</td><td class='msg'>Copilot generation failed: Error: Authentication token found but could not be validated.
-
-  Failed to fetch PAT user login: network fetch failed: invalid HTTP header value for Authorization: failed to parse header value
-  Failed to fetch GitHub CLI user login (403): GitHub returned: Resource not accessible by integration
-
-Your token may still be valid. Check your network connection and try again.
-
-To authenticate, you can use any of the following methods:
-  • Start &#x27;copilot&#x27; and run the &#x27;/login&#x27; command
-  • Set the COPILOT_GITHUB_TOKEN, GH_TOKEN, or GITHUB_TOKEN environment variable
-  • Run &#x27;gh auth login&#x27; to authenticate with the GitHub CLI</td></tr><tr><td><span class='story-pill'>AIT-3</span></td><td>AIT-3</td><td>(Suite não executada)</td><td class='msg'>Copilot generation failed: Error: Authentication token found but could not be validated.
-
-  Failed to fetch PAT user login: network fetch failed: invalid HTTP header value for Authorization: failed to parse header value
-  Failed to fetch GitHub CLI user login (403): GitHub returned: Resource not accessible by integration
-
-Your token may still be valid. Check your network connection and try again.
-
-To authenticate, you can use any of the following methods:
-  • Start &#x27;copilot&#x27; and run the &#x27;/login&#x27; command
-  • Set the COPILOT_GITHUB_TOKEN, GH_TOKEN, or GITHUB_TOKEN environment variable
-  • Run &#x27;gh auth login&#x27; to authenticate with the GitHub CLI</td></tr></tbody></table>
+    <h2>Testes com falha</h2><table><thead><tr><th>História</th><th>Suíte</th><th>Teste</th><th>Mensagem</th></tr></thead><tbody><tr><td><span class='story-pill'>AIT-2</span></td><td>AIT-2</td><td>TC_007 – Clearing the field removes its value</td><td class='msg'>&#x27;Field contains: Inception&#x27; contains &#x27;Inception&#x27;</td></tr></tbody></table>
     <p class="note">As métricas descrevem testes executados, não cobertura total de requisitos.</p>
 </div>
 </body>

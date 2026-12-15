@@ -1,62 +1,206 @@
 {
   "version": "v.0.0.1",
   "totals": {
-    "total": 0,
-    "passed": 0,
-    "failed": 0,
+    "total": 18,
+    "passed": 17,
+    "failed": 1,
     "skipped": 0
   },
-  "pass_rate": 0.0,
-  "seconds": 0.0,
+  "pass_rate": 94.44,
+  "seconds": 91.37,
   "layers": {
-    "ui": 0,
-    "api": 0,
+    "ui": 12,
+    "api": 6,
     "other": 0
   },
   "cases": [
     {
       "story": "AIT-2",
       "suite": "AIT-2",
-      "name": "(Su\u00edte n\u00e3o executada)",
-      "status": "FAILED",
-      "layer": "OTHER",
-      "seconds": 0.0,
-      "message": "Copilot generation failed: Error: Authentication token found but could not be validated.\n\n  Failed to fetch PAT user login: network fetch failed: invalid HTTP header value for Authorization: failed to parse header value\n  Failed to fetch GitHub CLI user login (403): GitHub returned: Resource not accessible by integration\n\nYour token may still be valid. Check your network connection and try again.\n\nTo authenticate, you can use any of the following methods:\n  \u2022 Start 'copilot' and run the '/login' command\n  \u2022 Set the COPILOT_GITHUB_TOKEN, GH_TOKEN, or GITHUB_TOKEN environment variable\n  \u2022 Run 'gh auth login' to authenticate with the GitHub CLI"
+      "name": "TC_001 \u2013 Text can be typed into an input field",
+      "status": "PASS",
+      "layer": "UI",
+      "seconds": 1.42,
+      "message": ""
+    },
+    {
+      "story": "AIT-2",
+      "suite": "AIT-2",
+      "name": "TC_002 \u2013 Submitting the typed value updates the result",
+      "status": "PASS",
+      "layer": "UI",
+      "seconds": 1.058,
+      "message": ""
+    },
+    {
+      "story": "AIT-2",
+      "suite": "AIT-2",
+      "name": "TC_003 \u2013 Placeholder is replaced when text is entered",
+      "status": "PASS",
+      "layer": "UI",
+      "seconds": 1.006,
+      "message": ""
+    },
+    {
+      "story": "AIT-2",
+      "suite": "AIT-2",
+      "name": "TC_004 \u2013 Text is appended to existing content",
+      "status": "PASS",
+      "layer": "UI",
+      "seconds": 1.047,
+      "message": ""
+    },
+    {
+      "story": "AIT-2",
+      "suite": "AIT-2",
+      "name": "TC_005 \u2013 Tab moves focus away from the field",
+      "status": "PASS",
+      "layer": "UI",
+      "seconds": 1.153,
+      "message": ""
+    },
+    {
+      "story": "AIT-2",
+      "suite": "AIT-2",
+      "name": "TC_006 \u2013 Current field value can be read",
+      "status": "PASS",
+      "layer": "UI",
+      "seconds": 1.06,
+      "message": ""
+    },
+    {
+      "story": "AIT-2",
+      "suite": "AIT-2",
+      "name": "TC_007 \u2013 Clearing the field removes its value",
+      "status": "FAIL",
+      "layer": "UI",
+      "seconds": 0.986,
+      "message": "'Field contains: Inception' contains 'Inception'"
+    },
+    {
+      "story": "AIT-2",
+      "suite": "AIT-2",
+      "name": "TC_008 \u2013 Disabled input rejects keyboard input",
+      "status": "PASS",
+      "layer": "UI",
+      "seconds": 1.023,
+      "message": ""
+    },
+    {
+      "story": "AIT-2",
+      "suite": "AIT-2",
+      "name": "TC_009 \u2013 Readonly input cannot be edited",
+      "status": "PASS",
+      "layer": "UI",
+      "seconds": 0.919,
+      "message": ""
+    },
+    {
+      "story": "AIT-2",
+      "suite": "AIT-2",
+      "name": "TC_010 \u2013 Readonly value is still readable",
+      "status": "PASS",
+      "layer": "UI",
+      "seconds": 1.024,
+      "message": ""
+    },
+    {
+      "story": "AIT-2",
+      "suite": "AIT-2",
+      "name": "TC_011 \u2013 Field handles a long string without truncation",
+      "status": "PASS",
+      "layer": "UI",
+      "seconds": 0.958,
+      "message": ""
+    },
+    {
+      "story": "AIT-2",
+      "suite": "AIT-2",
+      "name": "TC_012 \u2013 Field state resets after a page refresh",
+      "status": "PASS",
+      "layer": "UI",
+      "seconds": 1.57,
+      "message": ""
     },
     {
       "story": "AIT-3",
       "suite": "AIT-3",
-      "name": "(Su\u00edte n\u00e3o executada)",
-      "status": "FAILED",
-      "layer": "OTHER",
-      "seconds": 0.0,
-      "message": "Copilot generation failed: Error: Authentication token found but could not be validated.\n\n  Failed to fetch PAT user login: network fetch failed: invalid HTTP header value for Authorization: failed to parse header value\n  Failed to fetch GitHub CLI user login (403): GitHub returned: Resource not accessible by integration\n\nYour token may still be valid. Check your network connection and try again.\n\nTo authenticate, you can use any of the following methods:\n  \u2022 Start 'copilot' and run the '/login' command\n  \u2022 Set the COPILOT_GITHUB_TOKEN, GH_TOKEN, or GITHUB_TOKEN environment variable\n  \u2022 Run 'gh auth login' to authenticate with the GitHub CLI"
+      "name": "TC-01 The API responds successfully",
+      "status": "PASS",
+      "layer": "API",
+      "seconds": 0.001,
+      "message": ""
+    },
+    {
+      "story": "AIT-3",
+      "suite": "AIT-3",
+      "name": "TC-02 The response has the expected structure",
+      "status": "PASS",
+      "layer": "API",
+      "seconds": 0.414,
+      "message": ""
+    },
+    {
+      "story": "AIT-3",
+      "suite": "AIT-3",
+      "name": "TC-03 The list contains the expected e-mail",
+      "status": "PASS",
+      "layer": "API",
+      "seconds": 0.166,
+      "message": ""
+    },
+    {
+      "story": "AIT-3",
+      "suite": "AIT-3",
+      "name": "TC-04 The list contains the expected number of comments",
+      "status": "PASS",
+      "layer": "API",
+      "seconds": 0.003,
+      "message": ""
+    },
+    {
+      "story": "AIT-3",
+      "suite": "AIT-3",
+      "name": "TC-05 A non-existent e-mail is not in the list",
+      "status": "PASS",
+      "layer": "API",
+      "seconds": 0.231,
+      "message": ""
+    },
+    {
+      "story": "AIT-3",
+      "suite": "AIT-3",
+      "name": "TC-06 The e-mail comparison is case-sensitive",
+      "status": "PASS",
+      "layer": "API",
+      "seconds": 0.171,
+      "message": ""
     }
   ],
   "stories": [
     {
       "key": "AIT-2",
       "metrics": {
-        "total": 0,
-        "passed": 0,
-        "failed": 0,
+        "total": 12,
+        "passed": 11,
+        "failed": 1,
         "skipped": 0
       },
-      "seconds": 0.0,
+      "seconds": 89.58,
       "attempts": 6,
       "state": "FAILED"
     },
     {
       "key": "AIT-3",
       "metrics": {
-        "total": 0,
-        "passed": 0,
+        "total": 6,
+        "passed": 6,
         "failed": 0,
         "skipped": 0
       },
-      "seconds": 0.0,
-      "attempts": 6,
-      "state": "FAILED"
+      "seconds": 1.79,
+      "attempts": 1,
+      "state": "PASS"
     }
   ]
 }
