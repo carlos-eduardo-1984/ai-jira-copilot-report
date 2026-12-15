@@ -62,3 +62,9 @@ Use OAuth refresh, explicit story-to-test traceability review, stable contract f
 
 <img width="1581" height="1802" alt="Ai-Driven-SQAOps" src="https://github.com/user-attachments/assets/b2f7ba29-1dda-44c5-a010-c1208e40d1f0" />
 
+# Check Copilot locally
+
+npm install -g @github/copilot   ` 
+$env:COPILOT_GITHUB_TOKEN = 'your tokenb with Copilot requests enable' ` 
+copilot -p "diz olá" -s
+copilot  --model
