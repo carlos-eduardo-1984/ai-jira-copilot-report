@@ -462,4 +462,340 @@ h2{margin-top:32px}
 .charts-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:30px}
 .chart-box{background:var(--card);padding:20px;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,.08)}
 .chart-box h3{text-align:center;margin-top:0}
-.donut{
+.donut{display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap}
+.d-val{font-size:30px;font-weight:700;fill:var(--text)}
+.d-lbl{font-size:12px;fill:var(--muted)}
+.legend{list-style:none;margin:0;padding:0;font-size:14px}
+.legend li{display:flex;align-items:center;gap:8px;margin:6px 0}
+.legend b{margin-left:auto;padding-left:16px}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:8px;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+th{background:var(--head);color:#fff;font-size:13px}
+td.bar-cell{width:22%}
+.bar{width:100%;height:12px;border-radius:6px;display:block;overflow:hidden}
+.msg{color:var(--muted);font-size:12.5px;font-family:Consolas,monospace;white-space:pre-wrap;word-break:break-word}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.story-pill{display:inline-block;padding:2px 8px;border-radius:4px;background:rgba(59,130,246,.14);color:#2563eb;font-weight:600;font-size:12.5px}
+@media (prefers-color-scheme:dark){.story-pill{color:#93c5fd}}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700}
+.badge-pass{background:rgba(34,197,94,.16);color:#16a34a}
+.badge-fail{background:rgba(239,68,68,.16);color:#dc2626}
+.badge-skip{background:rgba(245,158,11,.18);color:#d97706}
+.ok{color:#16a34a}.ko{color:#dc2626}
+.note{color:var(--muted);font-size:13px;margin-top:24px}
+@media (max-width:800px){.kpi-grid{grid-template-columns:repeat(2,1fr)}.charts-grid{grid-template-columns:1fr}}
+"""
+
+
+def generate_html_report(detailed, title, version, output_path):
+    status_chart = donut_svg(
+        [
+            ('Passou', detailed['passed'], C_PASS),
+            ('Falhou', detailed['failed'], C_FAIL),
+            ('Ignorado', detailed['skipped'], C_SKIP),
+        ],
+        f"{detailed['pass_rate']}%",
+        'sucesso',
+    )
+    layer_chart = donut_svg(
+        [
+            ('UI (Browser)', detailed['ui'], C_UI),
+            ('API (Requests)', detailed['api'], C_API),
+            ('Outros', detailed['other'], C_OTHER),
+        ],
+        detailed['total'],
+        'testes',
+    )
+
+    case_rows = ''.join(
+        f"<tr>"
+        f"<td><span class='story-pill'>{html.escape(c['story'])}</span></td>"
+        f"<td>{html.escape(c['name'])}</td>"
+        f"<td>{_status_badge(c['status'])}</td>"
+        f"<td>{html.escape(c['layer'])}</td>"
+        f"<td class='num'>{c['seconds']}s</td>"
+        f"<td class='msg'>{html.escape(c['message'])}</td>"
+        f"</tr>"
+        for c in detailed['cases']
+    ) or "<tr><td colspan='6'>Nenhum caso de teste encontrado.</td></tr>"
+
+    suite_rows = ''.join(
+        f"<tr><td>{html.escape(s['name'])}</td>"
+        f"<td class='num'>{s['total']}</td>"
+        f"<td class='num'>{s['passed']}</td>"
+        f"<td class='num'>{s['failed']}</td>"
+        f"<td class='num'>{s['skipped']}</td>"
+        f"<td class='bar-cell'>{stacked_bar_svg(s['passed'], s['failed'], s['skipped'])}</td>"
+        f"<td class='num'>{s['rate']}%</td>"
+        f"<td class='num'>{s['attempts']}</td>"
+        f"<td class='num'>{s['seconds']:.2f}s</td></tr>"
+        for s in detailed['suites']
+    ) or "<tr><td colspan='9'>Sem dados.</td></tr>"
+
+    failures_html = ''
+    if detailed['failures']:
+        f_rows = ''.join(
+            f"<tr>"
+            f"<td><span class='story-pill'>{html.escape(f['story'])}</span></td>"
+            f"<td>{html.escape(f['suite'])}</td>"
+            f"<td>{html.escape(f['name'])}</td>"
+            f"<td class='msg'>{html.escape(f['message'])}</td>"
+            f"</tr>"
+            for f in detailed['failures']
+        )
+        failures_html = (
+            '<h2>Testes com falha</h2><table><thead><tr>'
+            '<th>História</th><th>Suíte</th><th>Teste</th><th>Mensagem</th>'
+            f'</tr></thead><tbody>{f_rows}</tbody></table>'
+        )
+
+    rate_class = 'ok' if detailed['failed'] == 0 and detailed['total'] > 0 else 'ko'
+    generated = datetime.now().strftime('%d/%m/%Y %H:%M')
+
+    html_content = f"""<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>{html.escape(title)} ({html.escape(version)}) - KPI Report</title>
+    <style>{REPORT_CSS}</style>
+</head>
+<body>
+<div class="container">
+    <h1>📊 {html.escape(title)} — <span class="story-pill">{html.escape(version)}</span></h1>
+    <p class="sub">Versão: {html.escape(version)} | Gerado em {html.escape(generated)}</p>
+
+    <div class="kpi-grid">
+        <div class="card"><h3>Total de Testes</h3><p>{detailed['total']}</p></div>
+        <div class="card"><h3>Taxa de Aprovação</h3><p class="{rate_class}">{detailed['pass_rate']}%</p></div>
+        <div class="card"><h3>Falhas</h3><p class="ko">{detailed['failed']}</p></div>
+        <div class="card"><h3>Tempo de Execução</h3><p>{detailed['duration_sec']}s</p></div>
+    </div>
+
+    <div class="charts-grid">
+        <div class="chart-box">
+            <h3>Status da Execução</h3>
+            {status_chart}
+        </div>
+        <div class="chart-box">
+            <h3>Cobertura por Camada (UI vs API)</h3>
+            {layer_chart}
+        </div>
+    </div>
+
+    <h2>Casos de Teste Gerados por História</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>História</th>
+                <th>Caso de Teste</th>
+                <th>Status</th>
+                <th>Camada</th>
+                <th class="num">Tempo</th>
+                <th>Observação / Falha</th>
+            </tr>
+        </thead>
+        <tbody>
+            {case_rows}
+        </tbody>
+    </table>
+
+    <h2>Detalhamento por Suíte / Story</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Suíte / Story</th>
+                <th class="num">Total</th>
+                <th class="num">Passou</th>
+                <th class="num">Falhou</th>
+                <th class="num">Ignorado</th>
+                <th>Distribuição</th>
+                <th class="num">Aprovação</th>
+                <th class="num">Tentativas</th>
+                <th class="num">Tempo</th>
+            </tr>
+        </thead>
+        <tbody>
+            {suite_rows}
+        </tbody>
+    </table>
+
+    {failures_html}
+    <p class="note">As métricas descrevem testes executados, não cobertura total de requisitos.</p>
+</div>
+</body>
+</html>
+"""
+    output_path.write_text(html_content, encoding='utf-8')
+
+
+def summary(rows, title, version, report_dir):
+    detailed = collect_detailed_metrics(rows)
+    totals = {k: sum(r['metrics'][k] for r in rows) for k in ('total', 'passed', 'failed', 'skipped')}
+    seconds = round(sum(r['seconds'] for r in rows), 2)
+    rate = 100 * totals['passed'] / totals['total'] if totals['total'] else 0.0
+
+    lines = [
+        f'## 🧪 {title} (`{version}`)',
+        f"✅ PASS: **{totals['passed']}** | ❌ FAIL: **{totals['failed']}** | ⏭️ SKIP: **{totals['skipped']}** | 📊 Approval: **{rate:.1f}%** | ⏱️ Test time: **{seconds:.2f}s**",
+        '',
+        '### 🔎 Jira keys',
+        '',
+        '| Key | Result | ✅ Pass | ❌ Fail | ⏭️ Skip | 🔁 Attempts | ⏱️ Seconds |',
+        '|---|---|---:|---:|---:|---:|---:|',
+    ]
+    for r in rows:
+        lines.append(
+            f"| {r['key']} | {'✅' if r['state'] == 'PASS' else '❌'} {r['state']} | "
+            f"{r['metrics']['passed']} | {r['metrics']['failed']} | {r['metrics']['skipped']} | "
+            f"{r['attempts']} | {r['seconds']:.2f} |"
+        )
+    lines.append(f"\n> 📎 *Arquivos salvos em `generated/{version}/` e `reports/{version}/`.*\n")
+    md = '\n'.join(lines)
+
+    summary_path = report_dir / 'summary.md'
+    metrics_path = report_dir / 'metrics.json'
+    html_out = Path(os.environ.get('KPI_HTML_REPORT', str(report_dir / 'quality-report.html')))
+    html_out.parent.mkdir(parents=True, exist_ok=True)
+
+    summary_path.write_text(md, encoding='utf-8')
+    if os.getenv('GITHUB_STEP_SUMMARY'):
+        with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as f:
+            f.write(md)
+
+    serializable_rows = [
+        {k: v for k, v in r.items() if k not in ('xml_path', 'suite_path', 'error')}
+        for r in rows
+    ]
+    metrics_path.write_text(
+        json.dumps(
+            {
+                'version': version,
+                'totals': totals,
+                'pass_rate': round(rate, 2),
+                'seconds': seconds,
+                'layers': {'ui': detailed['ui'], 'api': detailed['api'], 'other': detailed['other']},
+                'cases': detailed['cases'],
+                'stories': serializable_rows,
+            },
+            indent=2,
+        ),
+        encoding='utf-8',
+    )
+
+    generate_html_report(detailed, title, version, html_out)
+
+    saved_files = [p for p in (r.get('suite_path') for r in rows) if p] + [
+        summary_path,
+        metrics_path,
+        html_out,
+    ]
+    git_stage_files(saved_files)
+
+
+def main(args):
+    version = sanitize_version(args.version)
+    out_dir = BASE_OUT / version
+    report_dir = BASE_REPORT / version
+    out_dir.mkdir(parents=True, exist_ok=True)
+    report_dir.mkdir(parents=True, exist_ok=True)
+
+    if args.mode == 'generate':
+        stories = issues(args.project, args.label, args.max_stories)
+        print(f'🔎 Found {len(stories)} Jira Stories: ' + (', '.join(s['key'] for s in stories) or '(none)'), flush=True)
+        if not stories:
+            raise RuntimeError('No Jira stories matched; cannot report success')
+        rows = []
+        for issue in stories:
+            key = issue['key']
+            print(f'📘 Processing {key}: {issue["fields"].get("summary", "")}', flush=True)
+            if not re.fullmatch(r'[A-Z][A-Z0-9_]*-[0-9]+', key):
+                raise ValueError('Unexpected Jira key')
+            suite = out_dir / f'{key}.robot'
+            previous = ''
+            error = ''
+            seconds = 0.0
+            m = metrics(Path('/nonexistent'))
+            state = 'FAILED'
+            attempts = 0
+            last_xml = None
+            for n in range(args.max_repairs + 1):
+                attempts = n + 1
+                try:
+                    code = model_generate(prompt(issue, previous, error), args.model)
+                    validate(code)
+                    suite.write_text(code, encoding='utf-8')
+                except Exception as exc:
+                    error = str(exc)
+                    print(f'⚠️ {key}: generation error: {error}', flush=True)
+                    continue
+                dest = report_dir / key / f'attempt-{attempts}'
+                rc, duration, log = run(suite, dest)
+                seconds += duration
+                last_xml = dest / 'output.xml'
+                m = metrics(last_xml)
+                previous = code
+                error = log
+                print(f'🧪 {key} attempt {attempts}: ✅ {m["passed"]} ❌ {m["failed"]} ⏭️ {m["skipped"]} ⏱️ {duration:.2f}s', flush=True)
+                if rc == 0 and m['total'] and not m['failed'] and not m['skipped']:
+                    state = 'PASS'
+                    break
+                if rc in (124, 252, 253, 255):
+                    state = 'INFRA_ERROR'
+                    break
+            rows.append(
+                dict(
+                    key=key,
+                    metrics=m,
+                    seconds=round(seconds, 2),
+                    attempts=attempts,
+                    state=state,
+                    xml_path=last_xml,
+                    suite_path=suite if suite.exists() else None,
+                    error=error,
+                )
+            )
+    else:
+        suites = sorted(out_dir.glob('*.robot'))
+        if not suites:
+            raise RuntimeError(f'No committed .robot suites found in {out_dir}/')
+        print(f'🔎 Robot suites in {out_dir}/: ' + ', '.join(x.name for x in suites), flush=True)
+        rows = []
+        for suite in suites:
+            dest = report_dir / suite.stem / 'retest'
+            rc, duration, log = run(suite, dest)
+            xml_path = dest / 'output.xml'
+            m = metrics(xml_path)
+            state = 'PASS' if rc == 0 and m['total'] and not m['failed'] and not m['skipped'] else 'FAILED'
+            print(f'🧪 {suite.stem}: {"✅" if state == "PASS" else "❌"} {state} ⏱️ {duration:.2f}s', flush=True)
+            rows.append(
+                dict(
+                    key=suite.stem,
+                    metrics=m,
+                    seconds=duration,
+                    attempts=1,
+                    state=state,
+                    xml_path=xml_path,
+                    suite_path=suite,
+                    error=log,
+                )
+            )
+
+    summary(rows, 'Jira AI Generation & Tests' if args.mode == 'generate' else 'Robot Framework Retest', version, report_dir)
+    if any(r['state'] != 'PASS' for r in rows):
+        sys.exit(1)
+
+
+if __name__ == '__main__':
+    p = argparse.ArgumentParser()
+    p.add_argument('mode', choices=['generate', 'retest'])
+    p.add_argument('--project', default='AIT')
+    p.add_argument('--label', default='test')
+    p.add_argument('--model', default=os.getenv('COPILOT_MODEL', ''), help='Copilot model (empty = Copilot default)')
+    p.add_argument('--max-stories', type=int, default=20)
+    p.add_argument('--max-repairs', type=int, default=2)
+    p.add_argument('--version', default=os.getenv('VERSION', 'v1.0.0'))
+    a = p.parse_args()
+    if not 1 <= a.max_stories <= 100 or not 0 <= a.max_repairs <= 5:
+        p.error('max-stories 1..100, max-repairs 0..5')
+    main(a)
