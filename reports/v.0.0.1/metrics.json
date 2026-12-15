@@ -1,0 +1,62 @@
+{
+  "version": "v.0.0.1",
+  "totals": {
+    "total": 0,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0
+  },
+  "pass_rate": 0.0,
+  "seconds": 0.0,
+  "layers": {
+    "ui": 0,
+    "api": 0,
+    "other": 0
+  },
+  "cases": [
+    {
+      "story": "AIT-2",
+      "suite": "AIT-2",
+      "name": "(Su\u00edte n\u00e3o executada)",
+      "status": "FAILED",
+      "layer": "OTHER",
+      "seconds": 0.0,
+      "message": "Copilot generation failed: Error: Authentication failed (Request ID: A401:2C74EC:8E444AE:9464E5A:6B214BA0)\n\nYour GitHub token may be invalid, expired, or lacking the required permissions.\n\nTo resolve this, try the following:\n  \u2022 Start 'copilot' and run the '/login' command to re-authenticate\n  \u2022 If using a Fine-Grained PAT, ensure it has the 'Copilot Requests' permission enabled\n  \u2022 If using COPILOT_GITHUB_TOKEN, GH_TOKEN or GITHUB_TOKEN environment variable, verify the token is valid and not expired\n  \u2022 Run 'gh auth status' to check your current authentication status"
+    },
+    {
+      "story": "AIT-3",
+      "suite": "AIT-3",
+      "name": "(Su\u00edte n\u00e3o executada)",
+      "status": "FAILED",
+      "layer": "OTHER",
+      "seconds": 0.0,
+      "message": "Copilot generation failed: Error: Authentication failed (Request ID: A404:3A5358:88B61AF:8EE3C85:6B214C1C)\n\nYour GitHub token may be invalid, expired, or lacking the required permissions.\n\nTo resolve this, try the following:\n  \u2022 Start 'copilot' and run the '/login' command to re-authenticate\n  \u2022 If using a Fine-Grained PAT, ensure it has the 'Copilot Requests' permission enabled\n  \u2022 If using COPILOT_GITHUB_TOKEN, GH_TOKEN or GITHUB_TOKEN environment variable, verify the token is valid and not expired\n  \u2022 Run 'gh auth status' to check your current authentication status"
+    }
+  ],
+  "stories": [
+    {
+      "key": "AIT-2",
+      "metrics": {
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0
+      },
+      "seconds": 0.0,
+      "attempts": 6,
+      "state": "FAILED"
+    },
+    {
+      "key": "AIT-3",
+      "metrics": {
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0
+      },
+      "seconds": 0.0,
+      "attempts": 6,
+      "state": "FAILED"
+    }
+  ]
+}
