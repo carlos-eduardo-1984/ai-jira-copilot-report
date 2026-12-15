@@ -21,7 +21,7 @@
       "status": "FAILED",
       "layer": "UI",
       "seconds": 0.0,
-      "message": "Copilot generation failed: Execution failed: Model \"Claude Sonnet 5.5\" is not available."
+      "message": "Copilot generation failed: Execution failed: Model \"DeepSeek-V3\" is not available."
     },
     {
       "story": "AIT-3",
@@ -30,7 +30,7 @@
       "status": "FAILED",
       "layer": "API",
       "seconds": 0.0,
-      "message": "Copilot generation failed: Execution failed: Model \"Claude Sonnet 5.5\" is not available."
+      "message": "Copilot generation failed: Execution failed: Model \"DeepSeek-V3\" is not available."
     }
   ],
   "stories": [
@@ -43,7 +43,7 @@
         "skipped": 0
       },
       "seconds": 0.0,
-      "attempts": 11,
+      "attempts": 6,
       "state": "FAILED"
     },
     {
@@ -55,7 +55,7 @@
         "skipped": 0
       },
       "seconds": 0.0,
-      "attempts": 11,
+      "attempts": 6,
       "state": "FAILED"
     }
   ]
