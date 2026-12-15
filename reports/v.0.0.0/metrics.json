@@ -1,0 +1,197 @@
+{
+  "version": "v.0.0.0",
+  "totals": {
+    "total": 17,
+    "passed": 17,
+    "failed": 0,
+    "skipped": 0
+  },
+  "pass_rate": 100.0,
+  "seconds": 162.84,
+  "layers": {
+    "ui": 11,
+    "api": 6,
+    "other": 0
+  },
+  "cases": [
+    {
+      "story": "AIT-2",
+      "suite": "AIT-2",
+      "name": "TC_001 \u2013 Text can be typed into an input field",
+      "status": "PASS",
+      "layer": "UI",
+      "seconds": 1.786,
+      "message": ""
+    },
+    {
+      "story": "AIT-2",
+      "suite": "AIT-2",
+      "name": "TC_002 \u2013 Submitting the typed value updates the result",
+      "status": "PASS",
+      "layer": "UI",
+      "seconds": 1.199,
+      "message": ""
+    },
+    {
+      "story": "AIT-2",
+      "suite": "AIT-2",
+      "name": "TC_003 \u2013 Placeholder is replaced when text is entered",
+      "status": "PASS",
+      "layer": "UI",
+      "seconds": 1.279,
+      "message": ""
+    },
+    {
+      "story": "AIT-2",
+      "suite": "AIT-2",
+      "name": "TC_004 \u2013 Text is appended to existing content",
+      "status": "PASS",
+      "layer": "UI",
+      "seconds": 1.134,
+      "message": ""
+    },
+    {
+      "story": "AIT-2",
+      "suite": "AIT-2",
+      "name": "TC_005 \u2013 Tab moves focus away from the field",
+      "status": "PASS",
+      "layer": "UI",
+      "seconds": 1.166,
+      "message": ""
+    },
+    {
+      "story": "AIT-2",
+      "suite": "AIT-2",
+      "name": "TC_006 \u2013 Current field value can be read",
+      "status": "PASS",
+      "layer": "UI",
+      "seconds": 1.322,
+      "message": ""
+    },
+    {
+      "story": "AIT-2",
+      "suite": "AIT-2",
+      "name": "TC_008 \u2013 Disabled input rejects keyboard input",
+      "status": "PASS",
+      "layer": "UI",
+      "seconds": 1.226,
+      "message": ""
+    },
+    {
+      "story": "AIT-2",
+      "suite": "AIT-2",
+      "name": "TC_009 \u2013 Readonly input cannot be edited",
+      "status": "PASS",
+      "layer": "UI",
+      "seconds": 1.006,
+      "message": ""
+    },
+    {
+      "story": "AIT-2",
+      "suite": "AIT-2",
+      "name": "TC_010 \u2013 Readonly value is still readable",
+      "status": "PASS",
+      "layer": "UI",
+      "seconds": 1.191,
+      "message": ""
+    },
+    {
+      "story": "AIT-2",
+      "suite": "AIT-2",
+      "name": "TC_011 \u2013 Field handles a long string without truncation",
+      "status": "PASS",
+      "layer": "UI",
+      "seconds": 1.304,
+      "message": ""
+    },
+    {
+      "story": "AIT-2",
+      "suite": "AIT-2",
+      "name": "TC_012 \u2013 Field state resets after a page refresh",
+      "status": "PASS",
+      "layer": "UI",
+      "seconds": 1.744,
+      "message": ""
+    },
+    {
+      "story": "AIT-3",
+      "suite": "AIT-3",
+      "name": "TC-01 The API responds successfully",
+      "status": "PASS",
+      "layer": "API",
+      "seconds": 0.001,
+      "message": ""
+    },
+    {
+      "story": "AIT-3",
+      "suite": "AIT-3",
+      "name": "TC-02 The response has the expected structure",
+      "status": "PASS",
+      "layer": "API",
+      "seconds": 0.404,
+      "message": ""
+    },
+    {
+      "story": "AIT-3",
+      "suite": "AIT-3",
+      "name": "TC-03 The list contains the expected e-mail",
+      "status": "PASS",
+      "layer": "API",
+      "seconds": 0.006,
+      "message": ""
+    },
+    {
+      "story": "AIT-3",
+      "suite": "AIT-3",
+      "name": "TC-04 The list contains the expected number of comments",
+      "status": "PASS",
+      "layer": "API",
+      "seconds": 0.003,
+      "message": ""
+    },
+    {
+      "story": "AIT-3",
+      "suite": "AIT-3",
+      "name": "TC-05 A non-existent e-mail is not in the list",
+      "status": "PASS",
+      "layer": "API",
+      "seconds": 0.271,
+      "message": ""
+    },
+    {
+      "story": "AIT-3",
+      "suite": "AIT-3",
+      "name": "TC-06 The e-mail comparison is case-sensitive",
+      "status": "PASS",
+      "layer": "API",
+      "seconds": 0.269,
+      "message": ""
+    }
+  ],
+  "stories": [
+    {
+      "key": "AIT-2",
+      "metrics": {
+        "total": 11,
+        "passed": 11,
+        "failed": 0,
+        "skipped": 0
+      },
+      "seconds": 161.3,
+      "attempts": 4,
+      "state": "PASS"
+    },
+    {
+      "key": "AIT-3",
+      "metrics": {
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "skipped": 0
+      },
+      "seconds": 1.54,
+      "attempts": 1,
+      "state": "PASS"
+    }
+  ]
+}

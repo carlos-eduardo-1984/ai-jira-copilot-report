@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>[#AIT-3] [QA] Test API</title>
+    <meta http-equiv="Content-Type" Content="application/vnd.ms-word; charset=UTF-8">
+        <style type="text/css">
+
+.tableBorder, .grid
+{
+    background-color: #fff;
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tableBorder td, .grid td
+{
+    vertical-align: top;
+    padding: 2px;
+    border: 1px solid #ccc;
+}
+
+.noPadding
+{
+    padding: 0 !important;
+}
+
+h3 .subText
+{
+    font-size: 60%;
+    font-weight: normal;
+}
+
+.tabLabel
+{
+    font-weight: bold;
+    border: 1px solid #ccc;
+    border-bottom:none;
+    padding: 2px;
+    display: inline;
+}
+
+td.blank
+{
+    padding: 0;
+    margin: 0;
+}
+
+.blank td
+{
+    border: none;
+}
+
+#descriptionArea
+{
+    margin: 0;
+    padding: 2px;
+    border: 1px solid #ccc;
+}
+
+hr
+{
+    border-top:1px solid #aaa;
+}
+
+hr.fullcontent
+{
+  height: 15px;
+  padding: 10px 0;
+  background: #fff url('https://carloseduardo1984.atlassian.net/images/icons/hr.gif') no-repeat scroll center;
+}
+
+</style>
+
+</head>
+<body>
+
+<table class="tableBorder" cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td bgcolor="#f0f0f0" width="100%" colspan="2" valign="top">
+                            <h3 class="formtitle">
+                        [AIT-3]&nbsp;<a href="https://carloseduardo1984.atlassian.net/browse/AIT-3">[QA] Test API</a>
+            <span class="subText">
+               Created: 08/Dec/26                   &nbsp;Updated: 15/Dec/26
+
+                                            </span>
+            </h3>
+        </td>
+    </tr>
+    <tr>
+        <td width="20%"><b>Status:</b></td>
+        <td width="80%">In Progress</td>
+    </tr>
+    <tr>
+        <td width="20%"><b>Project:</b></td>
+        <td width="80%"><a href="https://carloseduardo1984.atlassian.net/secure/BrowseProject.jspa?id=10033">AiTests</a></td>
+    </tr>
+
+        <tr>
+            <td><b>Components:</b></td>
+            <td>
+                            None
+                </td>
+    </tr>
+    
+
+        <tr>
+            <td><b>Affects versions:</b></td>
+            <td>
+                            None
+                </td>
+    </tr>
+    
+
+        <tr>
+            <td><b>Fix versions:</b></td>
+            <td>
+                            None
+                </td>
+    </tr>
+    
+    
+    </table>
+
+<br />
+<table class="grid" cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td bgcolor="#f0f0f0" valign="top" width="20%">
+            <b>Type:</b>
+        </td>
+        <td bgcolor="#ffffff" valign="top"  width="30%" >
+            Story
+        </td>
+
+                    <td bgcolor="#f0f0f0">
+                <b>Priority:</b>
+            </td>
+            <td bgcolor="#ffffff" valign="top" nowrap>
+                Medium
+            </td>
+            </tr>
+    <tr>
+                        <td bgcolor="#f0f0f0" valign="top" width="20%">
+                <b>Reporter:</b>
+            </td>
+            <td bgcolor="#ffffff" valign="top"  width="30%" >
+                                        
+                
+        
+            <a class="user-hover" rel="5f0f171ad680320021857ee6"
+                id="word_reporter_5f0f171ad680320021857ee6"
+                href="https://carloseduardo1984.atlassian.net/secure/ViewProfile.jspa?accountId=5f0f171ad680320021857ee6">
+                    Carlos Eduardo De Oliveira
+                </a>
+
+                            </td>
+        
+                    <td bgcolor="#f0f0f0" width="20%">
+                <b>Assignee:</b>
+            </td>
+            <td bgcolor="#ffffff" valign="top" nowrap  width="30%" >
+                                    Unassigned
+                            </td>
+            </tr>
+    	<tr>
+		<td bgcolor="#f0f0f0" width="20%">
+			<b>Resolution:</b>
+		</td>
+		<td bgcolor="#ffffff" valign="top" width="30%" nowrap>
+            				Unresolved
+                    </td>
+                    <td bgcolor="#f0f0f0" width="20%">
+                <b>Votes:</b>
+            </td>
+            <td bgcolor="#ffffff" valign="top" width="30%" nowrap>
+                0
+            </td>
+        
+    </tr>
+    
+        <tr>
+        <td bgcolor="#f0f0f0" width="20%">
+            <b>Labels:</b>
+        </td>
+        <td id="labels-10046-value" class="value" bgcolor="#ffffff" valign="top" colspan="3" nowrap>
+                            test                    </td>
+    </tr>
+    
+    	<tr>
+        		<td bgcolor="#f0f0f0" width="20%"><b>Remaining Estimate:</b></td>
+        <td bgcolor="#ffffff" valign="top" nowrap width="80%" colspan="3">
+                            Not Specified
+            		</td>
+    </tr>
+    <tr>
+                <td bgcolor="#f0f0f0" width="20%"><b>Time Spent:</b></td>
+		<td bgcolor="#ffffff" valign="top" nowrap width="80%" colspan="3">
+                            Not Specified
+            		</td>
+	</tr>
+    <tr>
+                <td bgcolor="#f0f0f0" width="20%"><b>Original estimate:</b></td>
+		<td bgcolor="#ffffff" valign="top" nowrap width="80%" colspan="3">
+                            Not Specified
+            		</td>
+    </tr>
+    
+    </table>
+
+
+
+    <br />
+
+    	<table class="grid" cellpadding="0" cellspacing="0" border="0" width="100%">
+            
+
+        
+    
+
+
+    
+                        <tr>
+                <td bgcolor="#f0f0f0" width="20%" valign="top"><b>Rank:</b></td>
+                <td id="customfield_10019-10046-value" class="value" bgcolor="#ffffff" width="80%">      0|i0001e:
+  </td>
+            </tr>
+                                <tr>
+                <td bgcolor="#f0f0f0" width="20%" valign="top"><b>Sprint:</b></td>
+                <td id="customfield_10020-10046-value" class="value" bgcolor="#ffffff" width="80%">AIT Sprint 1</td>
+            </tr>
+            </table>
+
+    <br/>
+
+    <table cellpadding="2" cellspacing="0" border="0" width="100%" align="center">
+    <tr>
+        <td bgcolor="#bbbbbb" width="1%" nowrap align="center">
+            &nbsp;<font color="#ffffff"><b>Description</b></font>&nbsp;
+        </td>
+        <td>&nbsp;</td>
+    </tr>
+    </table>
+
+    <table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td id="descriptionArea">
+            <h1><a name="QAJSONPlaceholderAPI%E2%80%93GET%2Fcomments%3Aresponsevalidityandexpectedemail"></a><span class="error">&#91;QA&#93;</span> JSONPlaceholder API – GET /comments: response validity and expected e-mail</h1>
+
+<h2><a name="UserStory"></a>User Story</h2>
+
+<p><b>As a</b> consumer of the API at <tt>API_URL</tt>, <b>I want</b> to query the <tt>/comments</tt> endpoint, <b>so that</b> I can make sure the response is valid and contains the comment for the e-mail <tt>Nikita@garfield.biz</tt>.</p>
+
+<h2><a name="Scope"></a>Scope</h2>
+
+<ul>
+	<li>In scope: <tt>GET <a href="https://jsonplaceholder.typicode.com/comments" class="external-link" rel="nofollow noreferrer">https://jsonplaceholder.typicode.com/comments</a></tt></li>
+	<li>Data to validate: the list contains at least one object with <tt>"email": "Nikita@garfield.biz"</tt></li>
+	<li>Out of scope: POST, PUT, PATCH, DELETE, any other endpoint, and UI tests</li>
+</ul>
+
+
+<h2><a name="Preconditions"></a>Preconditions</h2>
+
+<ul>
+	<li>Internet access</li>
+	<li>Public API available, no authentication required</li>
+</ul>
+
+
+<h2><a name="InstructionsfortheAIgeneratingthetests"></a>Instructions for the AI generating the tests</h2>
+
+<ol>
+	<li>Generate <b>one</b> <tt>.robot</tt> file with one test case per Gherkin scenario below. Keep the scenario title as the test case name.</li>
+	<li>Use <b>only</b> <tt>RequestsLibrary</tt> (plus <tt>Collections</tt> and <tt>BuiltIn</tt>). Do <b>not</b> use the <tt>Browser</tt> library and do not create UI tests.</li>
+	<li>Declare {{$
+{API_URL}}} in <tt>*** Variables ***</tt> with the value <tt><a href="https://jsonplaceholder.typicode.com" class="external-link" rel="nofollow noreferrer">https://jsonplaceholder.typicode.com</a></tt> and create the session in <tt>Suite Setup</tt> with {{Create Session jsonplaceholder ${API_URL}
+<p>}}.</p></li>
+	<li>Send the request with <tt>GET On Session</tt> and <tt>expected_status=any</tt>, then assert the status code explicitly with <tt>Should Be Equal As Integers</tt>.</li>
+	<li>Send the header <tt>Accept: application/json</tt>. If the API answers 403, also send a <tt>User-Agent</tt> header (e.g. <tt>robotframework-requests</tt>).</li>
+	<li>Request <tt>/comments</tt> once in <tt>Suite Setup</tt> and reuse the response in all test cases (the endpoint is read-only and the dataset is static). Do not hard-code the response body.</li>
+	<li>Compare e-mails with an exact, case-sensitive comparison. Do not normalize case.</li>
+	<li>Use only the endpoint, fields and values listed in this story. Never invent endpoints, fields or values.</li>
+	<li>Add <tt><span class="error">&#91;Tags&#93;</span></tt> to every test case: the issue ID and issue key, <tt>api</tt>, and the scenario tag (<tt>smoke</tt>, <tt>regression</tt> or <tt>negative</tt>).</li>
+	<li>Do not use <tt>Sleep</tt>. Keep the request timeout at 30 seconds.</li>
+</ol>
+
+
+<h2><a name="Testdata"></a>Test data</h2>
+
+<div class='table-wrap'>
+<table class='confluenceTable'><tbody>
+<tr>
+<th class='confluenceTh'>Field</th>
+<th class='confluenceTh'>Value</th>
+</tr>
+<tr>
+<td class='confluenceTd'>Method</td>
+<td class='confluenceTd'><tt>GET</tt></td>
+</tr>
+<tr>
+<td class='confluenceTd'>API_URL (base URL)</td>
+<td class='confluenceTd'><tt><a href="https://jsonplaceholder.typicode.com" class="external-link" rel="nofollow noreferrer">https://jsonplaceholder.typicode.com</a></tt></td>
+</tr>
+<tr>
+<td class='confluenceTd'>Endpoint</td>
+<td class='confluenceTd'><tt>/comments</tt></td>
+</tr>
+<tr>
+<td class='confluenceTd'>Expected e-mail</td>
+<td class='confluenceTd'><tt>Nikita@garfield.biz</tt></td>
+</tr>
+<tr>
+<td class='confluenceTd'>Non-existent e-mail</td>
+<td class='confluenceTd'><tt>naoexiste@teste.com</tt></td>
+</tr>
+<tr>
+<td class='confluenceTd'>Wrong-case e-mail</td>
+<td class='confluenceTd'><tt>nikita@garfield.biz</tt></td>
+</tr>
+<tr>
+<td class='confluenceTd'>Expected total of comments</td>
+<td class='confluenceTd'><tt>500</tt> (static JSONPlaceholder dataset)</td>
+</tr>
+<tr>
+<td class='confluenceTd'>Required item fields</td>
+<td class='confluenceTd'><tt>postId</tt>, <tt>id</tt>, <tt>name</tt>, <tt>email</tt>, <tt>body</tt></td>
+</tr>
+</tbody></table>
+</div>
+
+
+<blockquote><p>Reference only: in the JSONPlaceholder dataset, the e-mail <tt>Nikita@garfield.biz</tt> belongs to the comment with <tt>id</tt> 3 (<tt>postId</tt> 1). The tests must <b>not</b> assert the <tt>id</tt> or <tt>postId</tt>; they only validate the e-mail. Confirm the reference once on the first run.</p></blockquote>
+
+<h2><a name="Endpoints"></a>Endpoints</h2>
+
+<div class='table-wrap'>
+<table class='confluenceTable'><tbody>
+<tr>
+<th class='confluenceTh'>Method</th>
+<th class='confluenceTh'>Path</th>
+<th class='confluenceTh'>Request body</th>
+<th class='confluenceTh'>Expected status</th>
+</tr>
+<tr>
+<td class='confluenceTd'>GET</td>
+<td class='confluenceTd'><tt>/comments</tt></td>
+<td class='confluenceTd'>none</td>
+<td class='confluenceTd'>200</td>
+</tr>
+</tbody></table>
+</div>
+
+
+<h2><a name="Acceptancecriteria"></a>Acceptance criteria</h2>
+
+<ul>
+	<li>AC1: <tt>GET /comments</tt> returns status 200 and the <tt>Content-Type</tt> header contains <tt>application/json</tt>.</li>
+	<li>AC2: The body is a non-empty list and every item contains <tt>postId</tt>, <tt>id</tt>, <tt>name</tt>, <tt>email</tt> and <tt>body</tt>.</li>
+	<li>AC3: The list contains at least one item whose <tt>email</tt> is exactly <tt>Nikita@garfield.biz</tt>.</li>
+	<li>AC4: The list does not contain any item with the e-mail <tt>naoexiste@teste.com</tt>.</li>
+	<li>AC5: The list contains exactly 500 items.</li>
+	<li>AC6: The e-mail comparison is case-sensitive: no item has the e-mail <tt>nikita@garfield.biz</tt>.</li>
+</ul>
+
+
+<h2><a name="Gherkinscenarios"></a>Gherkin scenarios</h2>
+
+<div class="preformatted panel" style="border-width: 1px;"><div class="preformattedContent panelContent">
+<pre>Feature: JSONPlaceholder comments
+  As a consumer of the API
+  I want to query the /comments endpoint
+  So that I can validate the response and the expected e-mail
+
+  Background:
+    Given the API base URL is "${API_URL}"
+    And the header "Accept" is "application/json"
+
+  @smoke @api
+  Scenario: TC-01 The API responds successfully
+    Given the API is available
+    When I send a GET request to "/comments"
+    Then the response status code should be 200
+    And the response header "Content-Type" should contain "application/json"
+
+  @smoke @api
+  Scenario: TC-02 The response has the expected structure
+    Given the response of GET "/comments"
+    Then the response body should be a non-empty list
+    And every item should contain the fields "postId", "id", "name", "email" and "body"
+
+  @smoke @api
+  Scenario: TC-03 The list contains the expected e-mail
+    Given the response of GET "/comments"
+    When the field "email" of every item is inspected
+    Then at least one item should have the email "Nikita@garfield.biz" (exact, case-sensitive match)
+
+  @regression @api
+  Scenario: TC-04 The list contains the expected number of comments
+    Given the response of GET "/comments"
+    Then the response body should contain exactly 500 items
+
+  @negative @api
+  Scenario: TC-05 A non-existent e-mail is not in the list
+    Given the response of GET "/comments"
+    Then no item should have the email "naoexiste@teste.com"
+
+  @negative @api
+  Scenario: TC-06 The e-mail comparison is case-sensitive
+    Given the response of GET "/comments"
+    Then no item should have the email "nikita@garfield.biz"
+</pre>
+</div></div>
+
+<h2><a name="DefinitionofDone"></a>Definition of Done</h2>
+
+<ul>
+	<li>All scenarios above (TC-01 - TC-06) are implemented as Robot Framework test cases and pass against <tt><a href="https://jsonplaceholder.typicode.com" class="external-link" rel="nofollow noreferrer">https://jsonplaceholder.typicode.com</a></tt>.</li>
+	<li>Every test case has the required <tt><span class="error">&#91;Tags&#93;</span></tt>.</li>
+	<li>No hard-coded sleeps and no assertions on <tt>id</tt> or <tt>postId</tt>.</li>
+</ul>
+
+            <br/>
+        </td>
+    </tr>
+    </table>
+
+Generated at Tue Dec 15 09:46:39 UTC 2026 by Carlos Eduardo De Oliveira using Jira 1001.0.0-SNAPSHOT#100299-rev:6012d2cb1440368f6060e7e485dc6417c0d77a8a.
+
+</body>
+</html>

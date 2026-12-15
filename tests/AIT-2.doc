@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>[#AIT-2] [QA] QA Playground – Input Fields page: typing, appending, reading, clearing, disabled and readonly states</title>
+    <meta http-equiv="Content-Type" Content="application/vnd.ms-word; charset=UTF-8">
+        <style type="text/css">
+
+.tableBorder, .grid
+{
+    background-color: #fff;
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tableBorder td, .grid td
+{
+    vertical-align: top;
+    padding: 2px;
+    border: 1px solid #ccc;
+}
+
+.noPadding
+{
+    padding: 0 !important;
+}
+
+h3 .subText
+{
+    font-size: 60%;
+    font-weight: normal;
+}
+
+.tabLabel
+{
+    font-weight: bold;
+    border: 1px solid #ccc;
+    border-bottom:none;
+    padding: 2px;
+    display: inline;
+}
+
+td.blank
+{
+    padding: 0;
+    margin: 0;
+}
+
+.blank td
+{
+    border: none;
+}
+
+#descriptionArea
+{
+    margin: 0;
+    padding: 2px;
+    border: 1px solid #ccc;
+}
+
+hr
+{
+    border-top:1px solid #aaa;
+}
+
+hr.fullcontent
+{
+  height: 15px;
+  padding: 10px 0;
+  background: #fff url('https://carloseduardo1984.atlassian.net/images/icons/hr.gif') no-repeat scroll center;
+}
+
+</style>
+
+</head>
+<body>
+
+<table class="tableBorder" cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td bgcolor="#f0f0f0" width="100%" colspan="2" valign="top">
+                            <h3 class="formtitle">
+                        [AIT-2]&nbsp;<a href="https://carloseduardo1984.atlassian.net/browse/AIT-2">[QA] QA Playground – Input Fields page: typing, appending, reading, clearing, disabled and readonly states</a>
+            <span class="subText">
+               Created: 08/Dec/26                   &nbsp;Updated: 15/Dec/26
+
+                                            </span>
+            </h3>
+        </td>
+    </tr>
+    <tr>
+        <td width="20%"><b>Status:</b></td>
+        <td width="80%">In Progress</td>
+    </tr>
+    <tr>
+        <td width="20%"><b>Project:</b></td>
+        <td width="80%"><a href="https://carloseduardo1984.atlassian.net/secure/BrowseProject.jspa?id=10033">AiTests</a></td>
+    </tr>
+
+        <tr>
+            <td><b>Components:</b></td>
+            <td>
+                            None
+                </td>
+    </tr>
+    
+
+        <tr>
+            <td><b>Affects versions:</b></td>
+            <td>
+                            None
+                </td>
+    </tr>
+    
+
+        <tr>
+            <td><b>Fix versions:</b></td>
+            <td>
+                            None
+                </td>
+    </tr>
+    
+    
+    </table>
+
+<br />
+<table class="grid" cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td bgcolor="#f0f0f0" valign="top" width="20%">
+            <b>Type:</b>
+        </td>
+        <td bgcolor="#ffffff" valign="top"  width="30%" >
+            Story
+        </td>
+
+                    <td bgcolor="#f0f0f0">
+                <b>Priority:</b>
+            </td>
+            <td bgcolor="#ffffff" valign="top" nowrap>
+                Medium
+            </td>
+            </tr>
+    <tr>
+                        <td bgcolor="#f0f0f0" valign="top" width="20%">
+                <b>Reporter:</b>
+            </td>
+            <td bgcolor="#ffffff" valign="top"  width="30%" >
+                                        
+                
+        
+            <a class="user-hover" rel="5f0f171ad680320021857ee6"
+                id="word_reporter_5f0f171ad680320021857ee6"
+                href="https://carloseduardo1984.atlassian.net/secure/ViewProfile.jspa?accountId=5f0f171ad680320021857ee6">
+                    Carlos Eduardo De Oliveira
+                </a>
+
+                            </td>
+        
+                    <td bgcolor="#f0f0f0" width="20%">
+                <b>Assignee:</b>
+            </td>
+            <td bgcolor="#ffffff" valign="top" nowrap  width="30%" >
+                                    Unassigned
+                            </td>
+            </tr>
+    	<tr>
+		<td bgcolor="#f0f0f0" width="20%">
+			<b>Resolution:</b>
+		</td>
+		<td bgcolor="#ffffff" valign="top" width="30%" nowrap>
+            				Unresolved
+                    </td>
+                    <td bgcolor="#f0f0f0" width="20%">
+                <b>Votes:</b>
+            </td>
+            <td bgcolor="#ffffff" valign="top" width="30%" nowrap>
+                0
+            </td>
+        
+    </tr>
+    
+        <tr>
+        <td bgcolor="#f0f0f0" width="20%">
+            <b>Labels:</b>
+        </td>
+        <td id="labels-10045-value" class="value" bgcolor="#ffffff" valign="top" colspan="3" nowrap>
+                            test                    </td>
+    </tr>
+    
+    	<tr>
+        		<td bgcolor="#f0f0f0" width="20%"><b>Remaining Estimate:</b></td>
+        <td bgcolor="#ffffff" valign="top" nowrap width="80%" colspan="3">
+                            Not Specified
+            		</td>
+    </tr>
+    <tr>
+                <td bgcolor="#f0f0f0" width="20%"><b>Time Spent:</b></td>
+		<td bgcolor="#ffffff" valign="top" nowrap width="80%" colspan="3">
+                            Not Specified
+            		</td>
+	</tr>
+    <tr>
+                <td bgcolor="#f0f0f0" width="20%"><b>Original estimate:</b></td>
+		<td bgcolor="#ffffff" valign="top" nowrap width="80%" colspan="3">
+                            Not Specified
+            		</td>
+    </tr>
+    
+    </table>
+
+
+
+    <br />
+
+    	<table class="grid" cellpadding="0" cellspacing="0" border="0" width="100%">
+            
+
+        
+    
+
+
+    
+                        <tr>
+                <td bgcolor="#f0f0f0" width="20%" valign="top"><b>Rank:</b></td>
+                <td id="customfield_10019-10045-value" class="value" bgcolor="#ffffff" width="80%">      0|i0001k:
+  </td>
+            </tr>
+                                <tr>
+                <td bgcolor="#f0f0f0" width="20%" valign="top"><b>Sprint:</b></td>
+                <td id="customfield_10020-10045-value" class="value" bgcolor="#ffffff" width="80%">AIT Sprint 1</td>
+            </tr>
+            </table>
+
+    <br/>
+
+    <table cellpadding="2" cellspacing="0" border="0" width="100%" align="center">
+    <tr>
+        <td bgcolor="#bbbbbb" width="1%" nowrap align="center">
+            &nbsp;<font color="#ffffff"><b>Description</b></font>&nbsp;
+        </td>
+        <td>&nbsp;</td>
+    </tr>
+    </table>
+
+    <table cellpadding="0" cellspacing="0" border="0" width="100%">
+    <tr>
+        <td id="descriptionArea">
+            <p><b>As a</b> test engineer,</p>
+
+<p><b>I want to</b> validate the interactions with text fields on the QA Playground Input Fields page,</p>
+
+<p><b>So that</b> I can make sure the fields accept typing, appending, reading and clearing of values, and that the disabled and readonly states are respected.</p>
+
+<h3><a name="Scope"></a>Scope</h3>
+
+<ul>
+	<li><b>Target page:</b> <tt><a href="https://qaplayground.com/practice/input-fields" class="external-link" rel="nofollow noreferrer">https://qaplayground.com/practice/input-fields</a>(<a href="https://qaplayground.com/practice/input-fields" class="external-link" rel="nofollow noreferrer">https://qaplayground.com/practice/input-fields</a>)</tt></li>
+	<li><b>In scope:</b> The 6 interactive scenarios on the page (<tt>S01</tt> to <tt>S06</tt>), mapped to test cases <tt>TC_001</tt> to <tt>TC_012</tt>.</li>
+	<li><b>Out of scope:</b> API tests, other practice pages (e.g., <em>Buttons</em>), login and sign-up flows, performance and accessibility tests.</li>
+	<li><b>Test layer:</b> UI (<tt>ui</tt>).</li>
+</ul>
+
+
+<h3><a name="Preconditions"></a>Preconditions</h3>
+
+<ul>
+	<li>Internet access and public page available without authentication.</li>
+	<li>Supported browser (<em>Chromium</em>, <em>Firefox</em>, or <em>WebKit</em>); pipeline runs <em>Chromium</em> in <em>headless</em> mode.</li>
+	<li>Each test starts on a fresh page in its initial state, with no prior interaction.</li>
+</ul>
+
+
+<h3><a name="AcceptanceCriteria%28ACs%29"></a>Acceptance Criteria (ACs)</h3>
+
+<ul>
+	<li><b>AC1 (</b><tt>TC_001</tt><b>,</b> <tt>INP_003</tt><b>):</b> Typed text is held by the movie name field and the placeholder stops being displayed.</li>
+	<li><b>AC2 (</b><tt>TC_002</tt><b>):</b> Submitting the form shows the exact typed text in the result.</li>
+	<li><b>AC3 (</b><tt>TC_004</tt><b>):</b> Typing in the append field keeps the pre-filled value and adds the new text after it.</li>
+	<li><b>AC4 (</b><tt>TC_005</tt><b>):</b> Pressing <tt>Tab</tt> removes focus from the field and displays the blur result on the page.</li>
+	<li><b>AC5 (</b><tt>TC_006</tt><b>):</b> Reading the field returns the displayed value and the same value appears in the page result.</li>
+	<li><b>AC6 (</b><tt>TC_008</tt><b>):</b> The disabled field is reported as <tt>disabled</tt>.</li>
+	<li><b>AC8 (</b><tt>TC_009</tt><b>,</b> <tt>INP_010</tt><b>):</b> The readonly field is reported as <tt>readonly</tt>, keeps its value, and the value remains readable.</li>
+	<li><b>AC9 (</b><tt>TC_011</tt><b>):</b> A 500-character string is retained in full without truncation.</li>
+	<li><b>AC10 (</b><tt>TC_012</tt><b>):</b> After a page reload, all fields return to their initial values.</li>
+</ul>
+
+
+<h3><a name="Scenarios%28Gherkin%29"></a>Scenarios (Gherkin)</h3>
+
+<div class="preformatted panel" style="border-width: 1px;"><div class="preformattedContent panelContent">
+<pre>Gherkin</pre>
+</div></div>
+
+<div class="preformatted panel" style="border-width: 1px;"><div class="preformattedContent panelContent">
+<pre>Feature: QA Playground – Input Fields
+  As a test engineer
+  I want to validate text field interactions
+  So that typing, appending, reading, clearing, disabled and readonly states work as expected
+
+  Background:
+    Given the Input Fields page is loaded in its initial state
+
+  @ui @positive @high
+  Scenario: TC_001 – Text can be typed into an input field
+    When the text "Interstellar" is typed into ${MOVIE_INPUT}
+    Then the value of ${MOVIE_INPUT} should be exactly "Interstellar"
+
+  @ui @positive @high
+  Scenario: TC_002 – Submitting the typed value updates the result
+    Given the text "Interstellar" is typed into ${MOVIE_INPUT}
+    When the user clicks ${SUBMIT_BTN}
+    Then the text of ${RESULT_S01} should be exactly "You entered: Interstellar"
+
+  @ui @positive @medium
+  Scenario: TC_003 – Placeholder is replaced when text is entered
+    Given the placeholder of ${MOVIE_INPUT} is displayed
+    When the text "Interstellar" is typed into ${MOVIE_INPUT}
+    Then the placeholder of ${MOVIE_INPUT} should no longer be displayed
+
+  @ui @positive @high
+  Scenario: TC_004 – Text is appended to existing content
+    Given the value of ${APPEND_INPUT} is "Avengers"
+    When the user clicks ${APPEND_INPUT}
+    And the user presses the End key
+    And the user types " Endgame" with the keyboard, without clearing the field
+    Then the value of ${APPEND_INPUT} should be exactly "Avengers Endgame"
+
+  @ui @positive @medium
+  Scenario: TC_005 – Tab moves focus away from the field
+    Given the user appended " Endgame" to ${APPEND_INPUT}
+    When the Tab key is pressed
+    Then ${APPEND_INPUT} should no longer have the focus
+    And the text of ${RESULT_S02} should be "Current value: Avengers Endgame"
+
+  @ui @positive @high
+  Scenario: TC_006 – Current field value can be read
+    Given ${READ_INPUT} is visible
+    When the current value of ${READ_INPUT} is read
+    Then the value read should be "The Matrix"
+    When the user clicks ${READ_BTN}
+    Then the text of ${RESULT_S03} should be "Value: The Matrix"
+
+  @ui @negative @high
+  Scenario: TC_008 – Disabled input rejects keyboard input
+    Then ${DISABLED_INPUT} should be in the state "disabled"
+
+  @ui @negative @high
+  Scenario: TC_009 – Readonly input cannot be edited
+    Then ${READONLY_INPUT} should be in the state "readonly"
+    And ${READONLY_INPUT} should not be in the state "editable"
+
+  @ui @positive @medium
+  Scenario: TC_010 – Readonly value is still readable
+    When the current value of ${READONLY_INPUT} is read
+    Then the value read should not be empty
+
+  @ui @edge @low
+  Scenario: TC_011 – Field handles a long string without truncation
+    Given ${MOVIE_INPUT} is empty
+    When a string of 500 alphanumeric characters is typed into ${MOVIE_INPUT}
+    Then the value of ${MOVIE_INPUT} should have exactly 500 characters
+    And the value should be identical to the typed string
+
+  @ui @edge @low
+  Scenario: TC_012 – Field state resets after a page refresh
+    Given "Interstellar" was typed into ${MOVIE_INPUT}
+    And " Endgame" was appended to ${APPEND_INPUT}
+    And ${CLEAR_INPUT} was cleared
+    When the page is reloaded
+    Then the value of ${MOVIE_INPUT} should be empty
+    And the value of ${APPEND_INPUT} should be "Avengers"
+    And the value of ${CLEAR_INPUT} should be "Inception"
+</pre>
+</div></div>
+
+<h3><a name="TestData"></a>Test Data</h3>
+
+<div class='table-wrap'>
+<table class='confluenceTable'><tbody>
+<tr>
+<td class='confluenceTd'><b>Name</b></td>
+<td class='confluenceTd'><b>Value / Description</b></td>
+</tr>
+<tr>
+<td class='confluenceTd'><tt>BASE_URL</tt></td>
+<td class='confluenceTd'><tt><a href="https://qaplayground.com/practice/input-fields" class="external-link" rel="nofollow noreferrer">https://qaplayground.com/practice/input-fields</a>(<a href="https://qaplayground.com/practice/input-fields" class="external-link" rel="nofollow noreferrer">https://qaplayground.com/practice/input-fields</a>)</tt></td>
+</tr>
+<tr>
+<td class='confluenceTd'><tt>MOVIE_TEXT</tt> (S01)</td>
+<td class='confluenceTd'><tt>Interstellar</tt></td>
+</tr>
+<tr>
+<td class='confluenceTd'><tt>APPEND_INITIAL</tt> (S02)</td>
+<td class='confluenceTd'><tt>Avengers</tt></td>
+</tr>
+<tr>
+<td class='confluenceTd'><tt>APPEND_TEXT</tt> (S02)</td>
+<td class='confluenceTd'><tt>Endgame</tt> (with a leading space)</td>
+</tr>
+<tr>
+<td class='confluenceTd'><tt>APPEND_EXPECTED</tt> (S02)</td>
+<td class='confluenceTd'><tt>Avengers Endgame</tt></td>
+</tr>
+<tr>
+<td class='confluenceTd'><tt>READ_EXPECTED</tt> (S03)</td>
+<td class='confluenceTd'><tt>The Matrix</tt></td>
+</tr>
+<tr>
+<td class='confluenceTd'><tt>CLEAR_INITIAL</tt> (S04)</td>
+<td class='confluenceTd'><tt>Inception</tt></td>
+</tr>
+<tr>
+<td class='confluenceTd'><tt>LONG_STRING</tt> (<em>edge</em>)</td>
+<td class='confluenceTd'><tt>${{'Abc123XyZ0' * 50</tt>}} (500 deterministic alphanumeric characters)</td>
+</tr>
+</tbody></table>
+</div>
+
+
+<h3><a name="Elements%26Selectors%28BrowserLibrary%29"></a>Elements &amp; Selectors (Browser Library)</h3>
+
+<div class='table-wrap'>
+<table class='confluenceTable'><tbody>
+<tr>
+<td class='confluenceTd'><b>Scenario</b></td>
+<td class='confluenceTd'><b>Element</b></td>
+<td class='confluenceTd'><b>Robot Variable</b></td>
+<td class='confluenceTd'><b>Primary Selector</b></td>
+<td class='confluenceTd'><b>Fallback Selector</b></td>
+<td class='confluenceTd'><b>How to Read / Act</b></td>
+<td class='confluenceTd'><b>Expected Value</b></td>
+</tr>
+<tr>
+<td class='confluenceTd'>S01</td>
+<td class='confluenceTd'>Movie name input</td>
+<td class='confluenceTd'>{{$
+{MOVIE_INPUT}}}|<tt>id="movieNameInput"</tt>|<tt>css=#movieNameInput</tt>|<tt>Fill Text</tt>, <tt>Get Property</tt> (<tt>value</tt>)|<tt>Interstellar</tt>|<br/>
+|S01|Submit button|<tt>${SUBMIT_BTN}</tt>|<tt>id="submitMovieBtn"</tt>|<tt>css=button<span class="error">&#91;type=&quot;submit&quot;&#93;</span></tt>|<tt>Click</tt>|n/a|<br/>
+|S01|Submit result|<tt>${RESULT_S01}</tt>|<tt>id="result-s01"</tt>|<tt>text=You entered:</tt>|<tt>Get Text</tt>|<tt>You entered: Interstellar</tt> (initial: <tt>No input yet</tt>)|<br/>
+|S02|Append input|<tt>${APPEND_INPUT}}}|<tt>id="appendInput"</tt>|<tt>css=#appendInput</tt>|<tt>Click</tt>, keyboard typing, <tt>Get Property</tt> (<tt>value</tt>)|<tt>Avengers Endgame</tt> (initial: <tt>Avengers</tt>)|<br/>
+|S02|Result after Tab|<tt>${RESULT_S02}</tt>|<tt>id="result-s02"</tt>|<tt>text=Current value:</tt>|<tt>Get Property</tt> (<tt>textContent</tt>)|<tt>Current value: Avengers Endgame</tt> (initial: <tt>Current value: Avengers</tt>)|<br/>
+|S03|Read value input|<tt>${READ_INPUT}</tt>|<tt>id="readValueInput"</tt>|<tt>css=#readValueInput</tt>|<tt>Get Property</tt> (<tt>value</tt>)|<tt>The Matrix</tt>|<br/>
+|S03|Read Value button|<tt>${READ_BTN}</tt>|<tt>id="readValueBtn"</tt>|<tt>role=button<span class="error">&#91;name=&quot;Read Value&quot;&#93;</span></tt>|<tt>Click</tt>|n/a|<br/>
+|S03|Read result|<tt>${RESULT_S03}</tt>|<tt>id="result-s03"</tt>|<tt>text=Value:</tt>|<tt>Get Property</tt> (<tt>textContent</tt>)|Initial: <tt>Value: —</tt>; after click: <tt>Value: The Matrix</tt>|<br/>
+|S04|Clear input|<tt>${CLEAR_INPUT}</tt>|<tt>id="clearInput"</tt>|<tt>css=#clearInput</tt>|Clear / empty <tt>Fill Text</tt>, <tt>Get Property</tt> (<tt>value</tt>)|Initial: <tt>Inception</tt>; after clearing: empty|<br/>
+|S04|Clear status text|<tt>${RESULT_S04}</tt>|<tt>id="result-s04"</tt>|<tt>text=contains:</tt>|<tt>Get Text</tt>|Initial contains <tt>Inception</tt>; after clearing does not contain <tt>Inception</tt>|<br/>
+|S05|Disabled input|<tt>${DISABLED_INPUT}</tt>|<tt>id="disabledInput"</tt>|<tt>css=#disabledInput</tt>|<tt>Get Element States</tt>|Contains <tt>disabled</tt>|<br/>
+|S06|Readonly input|<tt>${READONLY_INPUT}</tt>|<tt>id="readonlyInput"</tt>|<tt>css=#readonlyInput</tt>|<tt>Get Element States</tt>, <tt>Get Property</tt> (<tt>value</tt>)|Contains <tt>readonly</tt>; value is not empty|<br/>
+<br/>
+h3. Implementation Guidelines (Robot Framework + Browser Library)<br/>
+<br/>
+* Generate one <tt>.robot</tt> file with one test case per Gherkin scenario, named <tt>TC_0xx – &lt;scenario title&gt;</tt>.<br/>
+* Use only the <b>Browser library</b> (<em>Playwright</em>), <b>String</b>, and <b>Collections</b> (no <tt>RequestsLibrary</tt>, no API tests, no <tt>${API_URL}</tt>).<br/>
+* Declare <tt>${BASE_URL}}} in <tt>*** Variables ***</tt> as <tt><a href="https://qaplayground.com/practice/input-fields" class="external-link" rel="nofollow noreferrer">https://qaplayground.com/practice/input-fields</a>(<a href="https://qaplayground.com/practice/input-fields" class="external-link" rel="nofollow noreferrer">https://qaplayground.com/practice/input-fields</a>)</tt>.<br/>
+* In <tt>Test Setup</tt>, run <tt>New Browser chromium headless=True</tt>, <tt>New Context</tt>, and {{New Page ${BASE_URL}</tt>; in <tt>Test Teardown</tt>, run <tt>Close Browser</tt>.<br/>
+* Use only the selectors, values, and texts in this story (never invent selectors). Use fallbacks only if the primary selector does not resolve.<br/>
+* To type (<tt>TC_001</tt>, <tt>TC_002</tt>, <tt>TC_003</tt>, <tt>TC_011</tt>), use <tt>Fill Text</tt>. To append (<tt>TC_004</tt>, <tt>TC_005</tt>), <b>never</b> use <tt>Fill Text</tt>: run <tt>Click</tt> on the field, <tt>Keyboard Key press End</tt>, and {{Type Text ${APPEND_INPUT} ${APPEND_TEXT} clear=${False}</tt>.<br/>
+* To press <tt>Tab</tt>, use <tt>Keyboard Key press Tab</tt>. To read field values, use <tt>Get Property &lt;selector&gt; value</tt>; for result texts, use <tt>Get Text</tt> or <tt>Get Property &lt;selector&gt; textContent</tt>.<br/>
+* For <tt>disabled</tt> and <tt>readonly</tt> states, assert with <tt>Get Element States</tt> (do not attempt to type into disabled or readonly fields).<br/>
+* To verify that the placeholder is no longer shown, use {{Evaluate JavaScript ${MOVIE_INPUT}
+<p> (el) =&gt; el.matches(':placeholder-shown')}} and expect <tt>False</tt>.</p>
+<ul>
+	<li>Use Browser library auto-waiting assertions and do <b>not</b> use <tt>Sleep</tt>.</li>
+	<li>Add <tt><span class="error">&#91;Tags&#93;</span></tt> to every test case: issue ID and issue key (when available), <tt>ui</tt>, <tt>input-fields</tt>, test case ID (<tt>TC_001</tt>–<tt>TC_012</tt>), type (<tt>positive</tt>, <tt>negative</tt>, or <tt>edge</tt>), and priority (<tt>high</tt>, <tt>medium</tt>, or <tt>low</tt>).</li>
+</ul>
+</td>
+</tr>
+</tbody></table>
+</div>
+
+
+<h3><a name="DefinitionofDone%28DoD%29"></a>Definition of Done (DoD)</h3>
+
+<ul>
+	<li>All 12 scenarios (<tt>TC_001</tt> to <tt>TC_012</tt>) implemented in Robot Framework in <em>headless Chromium</em>.</li>
+	<li>Every test case includes the required <tt><span class="error">&#91;Tags&#93;</span></tt> and starts from a fresh page.</li>
+	<li>No hard-coded <tt>Sleep</tt>, no selectors outside the Elements table, and no <tt>Fill Text</tt> used for appending.</li>
+</ul>
+
+            <br/>
+        </td>
+    </tr>
+    </table>
+
+Generated at Tue Dec 15 09:47:08 UTC 2026 by Carlos Eduardo De Oliveira using Jira 1001.0.0-SNAPSHOT#100299-rev:6012d2cb1440368f6060e7e485dc6417c0d77a8a.
+
+</body>
+</html>
