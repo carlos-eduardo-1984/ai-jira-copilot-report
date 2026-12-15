@@ -1,0 +1,110 @@
+name: AI Generate-Test-Save-Test Jira Stories (GitHub Copilot)
+on:
+  workflow_dispatch:
+    inputs:
+      project: {description: Jira project, required: true, default: AIT, type: string}
+      label: {description: Jira label, required: true, default: test, type: string}
+      max_stories: {description: Max stories, required: true, default: '20', type: string}
+      max_repairs: {description: Max repairs, required: true, default: '5', type: string}
+      version: {description: Release or execution version folder name, required: true, default: 'v.0.0.1', type: string}
+
+run-name: >-
+  ${{ format('AI Generate-Test- {0}',  inputs.version) }}  
+
+permissions:
+  contents: write
+  copilot-requests: write   # GITHUB_TOKEN may call Copilot (organization repos)
+
+
+
+jobs:
+  generate-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+
+    env:
+      JIRA_CLOUD_ID: ${{ secrets.JIRA_CLOUD_ID }}
+      JIRA_BEARER_TOKEN: ${{ secrets.JIRA_BEARER_TOKEN }}
+      # Option A (any repo): fine-grained PAT with the 'Copilot Requests' permission
+      COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
+      # Option B (organization repo): built-in token + 'copilot-requests: write'
+      GITHUB_TOKEN: ${{ github.token }}
+      COPILOT_MODEL: ${{ vars.COPILOT_MODEL }}   # empty = Copilot default model
+      TEST_BASE_URL: ${{ vars.TEST_BASE_URL }}
+      # TEST_AUTH_TOKEN: ${{ secrets.TEST_AUTH_TOKEN }}
+      TEST_TIMEOUT_SECONDS: '300'
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+
+    steps:
+      - name: Checkout 🛎
+        uses: actions/checkout@v7
+
+      - name: 2. Set Up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: 3. Set Up Node.js (Required by Browser Library)
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+
+      - name: 4. Install Dependencies and Initialize Browser Library
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          rfbrowser init --with-deps chromium
+          npm install -g @github/copilot
+          copilot --version
+
+      - name: 🔎 Jira keys and 🧪 AI test execution
+        id: tests
+        continue-on-error: true
+        env:
+          PROJECT: ${{ inputs.project }}
+          LABEL: ${{ inputs.label }}
+          MAX_STORIES: ${{ inputs.max_stories }}
+          MAX_REPAIRS: ${{ inputs.max_repairs }}
+          VERSION: ${{ inputs.version }}
+        run: python src/pipeline.py generate --project "$PROJECT" --label "$LABEL" --model "$COPILOT_MODEL" --max-stories "$MAX_STORIES" --max-repairs "$MAX_REPAIRS" --version "$VERSION"
+
+      - name: 📦 Attach .robot suites as artifacts
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: generated-robot-suites-${{ inputs.version }}-${{ github.run_id }}
+          path: generated/${{ inputs.version }}/*.robot
+          if-no-files-found: warn
+
+      - name: 📊 Attach HTML reports and metrics
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: quality-reports-${{ inputs.version }}-${{ github.run_id }}
+          path: reports/${{ inputs.version }}/*.html
+          if-no-files-found: warn
+
+
+      - name: 💾 Force commit and push tests to repository
+        if: always()
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          # Create version folder if it does not exist
+          mkdir -p "tests/${VERSION}"
+
+          # Add generated tests to Git
+          git add -f "tests/${VERSION}/"
+
+          # Commit and push only if there are changes
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(tests): add generated robot suites for ${VERSION} [skip ci]"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          else
+            echo "Nenhuma alteração para commitar em tests/${VERSION}/"
+          fi
+
