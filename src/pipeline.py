@@ -19,8 +19,6 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE_OUT = ROOT / 'generated'
 BASE_REPORT = ROOT / 'reports'
 
-# Correção 1: Tupla real (com vírgulas) em vez de string iterada letra a letra
-#  #p.add_argument('--model', default=os.getenv('COPILOT_MODEL', ''), help='Copilot model (empty = Copilot default)')
 COPILOT_TOKEN_VARS = ('COPILOT_GITHUB_TOKEN', 'GH_TOKEN', 'GITHUB_TOKEN')
 
 UI_TAGS = {'ui'}
@@ -39,19 +37,43 @@ def sanitize_version(raw_version: str) -> str:
     return version
 
 
-def git_stage_files(paths: list[Path]) -> None:
-    existing_rel = [str(p.resolve().relative_to(ROOT)) for p in paths if p.exists()]
+def git_stage_files(paths: list[Path], enabled: bool = True) -> None:
+    if not enabled:
+        return
+    if not (ROOT / '.git').exists():
+        print('ℹ️ Diretório .git não encontrado; pulando git add.', flush=True)
+        return
+
+    existing_rel = []
+    for p in paths:
+        if not p or not p.exists():
+            continue
+        try:
+            rel = p.resolve().relative_to(ROOT)
+            existing_rel.append(str(rel))
+        except ValueError:
+            # Ignora arquivos salvos fora da raiz do repositório (ex.: KPI_HTML_REPORT externo)
+            continue
+
     if not existing_rel:
         return
+
     subprocess.run(['git', 'add', '--', *existing_rel], cwd=ROOT, check=True)
     print(f"📌 Git staged ({len(existing_rel)}): " + ', '.join(existing_rel), flush=True)
+
+
+def _parse_retry_after(header_val: str, default: int = 2) -> int:
+    try:
+        return max(1, min(int(header_val), 20))
+    except (TypeError, ValueError):
+        return default
 
 
 def api(method, url, headers, payload):
     for n in range(4):
         r = requests.request(method, url, headers=headers, json=payload, timeout=90)
         if r.status_code in (429, 500, 502, 503, 504) and n < 3:
-            time.sleep(min(int(r.headers.get('Retry-After', '2')), 20))
+            time.sleep(_parse_retry_after(r.headers.get('Retry-After')))
             continue
         r.raise_for_status()
         return r.json()
@@ -99,7 +121,6 @@ def _sanitize_token(raw_value: str) -> str:
     token = (raw_value or '').strip().strip('\'"').strip()
     if token.lower().startswith('bearer '):
         token = token[7:].strip()
-    # Remove qualquer caractere de quebra de linha/controlo remanescente
     token = re.sub(r'[\r\n\x00-\x1f\x7f]', '', token)
     return token
 
@@ -108,7 +129,6 @@ def _copilot_env():
     """Prepara o ambiente do Copilot CLI com tokens sanitizados e sem variáveis vazias."""
     env = dict(os.environ)
 
-    # Sanitiza todas as variáveis candidatas de token
     sanitized_tokens = {}
     for var in COPILOT_TOKEN_VARS:
         clean_val = _sanitize_token(env.get(var, ''))
@@ -124,7 +144,6 @@ def _copilot_env():
             '"Copilot Requests" permission), or GITHUB_TOKEN with `copilot-requests: write` in an organization repo.'
         )
 
-    # Valida formato básico para evitar 'invalid HTTP header value for Authorization'
     primary_var = next(v for v in COPILOT_TOKEN_VARS if v in sanitized_tokens)
     primary_token = sanitized_tokens[primary_var]
     if any(ch.isspace() for ch in primary_token):
@@ -132,7 +151,6 @@ def _copilot_env():
             f'Invalid {primary_var}: token contains whitespace characters that break HTTP Authorization headers.'
         )
 
-    # Se COPILOT_GITHUB_TOKEN foi explicitamente fornecido, evita fallback acidental para GITHUB_TOKEN de integração
     if 'COPILOT_GITHUB_TOKEN' in sanitized_tokens:
         env.pop('GITHUB_TOKEN', None)
         env.pop('GH_TOKEN', None)
@@ -153,7 +171,6 @@ def model_generate(prompt_text, model=''):
     last_err = ''
     for n in range(3):
         try:
-            # Neutral working directory: the model must not see or touch the repository.
             with tempfile.TemporaryDirectory() as tmp:
                 p = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, env=env, cwd=tmp)
         except subprocess.TimeoutExpired:
@@ -186,15 +203,23 @@ If repairing, fix syntax or test implementation without changing business expect
 def validate(code):
     if '*** Test Cases ***' not in code or '*** Settings ***' not in code:
         raise ValueError('Missing Robot sections')
-    if re.search(r'(?im)^\s*(Library\s+(?:Process|OperatingSystem|SSHLibrary)|(?:Run Process|Start Process|Evaluate|Pass Execution|Skip|Run Keyword And Ignore Error)\b)', code):
-        raise ValueError('Forbidden keyword')
+    if re.search(
+        r'(?im)^\s*(?:Library\s+(?:Process|OperatingSystem|SSHLibrary)|'
+        r'(?:Import Library|Run Process|Start Process|Evaluate|Pass Execution|Skip|Run Keyword And Ignore Error)\b)',
+        code,
+    ):
+        raise ValueError('Forbidden keyword or library')
     if not re.search(r'(?im)^\s*Library\s+(?:Browser|RequestsLibrary)\b', code):
         raise ValueError('Expected Browser or RequestsLibrary')
-    if re.search(r'(?im)^\s*New Browser\s+', code) and not re.search(r'(?im)^\s*New Browser\s+\S+\s+headless=(?:True|\$\{TRUE\})', code):
-        raise ValueError('Browser must run headless')
+    for line in code.splitlines():
+        if re.match(r'(?i)^\s*New Browser\b', line):
+            if not re.search(r'(?i)\bheadless=(?:True|\$\{TRUE\})\b', line):
+                raise ValueError('Browser must run headless=True')
 
 
 def run(suite, dest):
+    if dest.exists():
+        shutil.rmtree(dest)
     dest.mkdir(parents=True, exist_ok=True)
     start = time.monotonic()
     try:
@@ -303,7 +328,7 @@ def collect_detailed_metrics(rows):
                 failures.append({
                     'story': r['key'],
                     'suite': r['key'],
-                    'name': '(Suite não executada)',
+                    'name': '(Suíte não executada)',
                     'message': msg,
                 })
             continue
@@ -630,11 +655,16 @@ def generate_html_report(detailed, title, version, output_path):
     output_path.write_text(html_content, encoding='utf-8')
 
 
-def summary(rows, title, version, report_dir):
+def summary(rows, title, version, report_dir, stage_git=True):
     detailed = collect_detailed_metrics(rows)
-    totals = {k: sum(r['metrics'][k] for r in rows) for k in ('total', 'passed', 'failed', 'skipped')}
-    seconds = round(sum(r['seconds'] for r in rows), 2)
-    rate = 100 * totals['passed'] / totals['total'] if totals['total'] else 0.0
+    totals = {
+        'total': detailed['total'],
+        'passed': detailed['passed'],
+        'failed': detailed['failed'],
+        'skipped': detailed['skipped'],
+    }
+    seconds = detailed['duration_sec']
+    rate = detailed['pass_rate']
 
     lines = [
         f'## 🧪 {title} (`{version}`)',
@@ -691,7 +721,7 @@ def summary(rows, title, version, report_dir):
         metrics_path,
         html_out,
     ]
-    git_stage_files(saved_files)
+    git_stage_files(saved_files, enabled=stage_git)
 
 
 def main(args):
@@ -737,7 +767,11 @@ def main(args):
                 m = metrics(last_xml)
                 previous = code
                 error = log
-                print(f'🧪 {key} attempt {attempts}: ✅ {m["passed"]} ❌ {m["failed"]} ⏭️ {m["skipped"]} ⏱️ {duration:.2f}s', flush=True)
+                print(
+                    f'🧪 {key} attempt {attempts}: ✅ {m["passed"]} ❌ {m["failed"]} '
+                    f'⏭️ {m["skipped"]} ⏱️ {duration:.2f}s',
+                    flush=True,
+                )
                 if rc == 0 and m['total'] and not m['failed'] and not m['skipped']:
                     state = 'PASS'
                     break
@@ -782,21 +816,20 @@ def main(args):
                 )
             )
 
-    summary(rows, 'Jira AI Generation & Tests' if args.mode == 'generate' else 'Robot Framework Retest', version, report_dir)
+    title = 'Jira AI Generation & Tests' if args.mode == 'generate' else 'Robot Framework Retest'
+    summary(rows, title, version, report_dir, stage_git=not args.no_git)
     if any(r['state'] != 'PASS' for r in rows):
         sys.exit(1)
 
 
 if __name__ == '__main__':
-    p = argparse.ArgumentParser()
-    p.add_argument('mode', choices=['generate', 'retest'])
-    p.add_argument('--project', default='AIT')
-    p.add_argument('--label', default='test')
-    p.add_argument('--model',default=os.getenv('COPILOT_MODEL', ''))  
-    p.add_argument('--max-stories', type=int, default=20)
-    p.add_argument('--max-repairs', type=int, default=2)
-    p.add_argument('--version', default=os.getenv('VERSION', 'v1.0.0'))
-    a = p.parse_args()
-    if not 1 <= a.max_stories <= 100 or not 0 <= a.max_repairs <= 15:
-        p.error('max-stories 1..100, max-repairs 0..15')
-    main(a)
+    p = argparse.ArgumentParser(description='Generate and execute Robot Framework suites from Jira stories.')
+    p.add_argument('mode', choices=['generate', 'retest'], help='Execution mode: generate from Jira or retest existing suites')
+    p.add_argument('--project', default=os.getenv('JIRA_PROJECT', 'AIT'), help='Jira project key')
+    p.add_argument('--label', default=os.getenv('JIRA_LABEL', 'test'), help='Jira label filter')
+    p.add_argument('--version', default=os.getenv('TEST_VERSION', 'v1.0.0'), help='Target version folder name')
+    p.add_argument('--max-stories', type=int, default=int(os.getenv('MAX_STORIES', '20')), help='Maximum number of Jira stories')
+    p.add_argument('--max-repairs', type=int, default=int(os.getenv('MAX_REPAIRS', '2')), help='Maximum repair attempts per story')
+    p.add_argument('--model', default=os.getenv('COPILOT_MODEL', ''), help='Copilot model (empty = Copilot default)')
+    p.add_argument('--no-git', action='store_true', help='Skip staging generated files in Git')
+    main(p.parse_args())
